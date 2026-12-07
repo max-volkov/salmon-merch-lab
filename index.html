@@ -34,6 +34,15 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .chip .n{color:var(--mut);font-weight:500;margin-left:4px}
 .chip.on{background:var(--chipOn);color:var(--chipOnT);border-color:var(--chipOn)}.chip.on .n{color:var(--mut)}
 .sel{border:1px solid var(--line);background:var(--surf);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+.done{max-width:var(--maxw);margin:0 auto;padding:22px var(--pad) 6px}
+.done .dhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.done h2{margin:0;font-size:clamp(20px,1.6vw,28px);font-weight:800;letter-spacing:-.01em}
+.done h2 span{color:var(--coral)}
+.done .dhd p{margin:0;color:var(--mut);font-size:14px}
+.done .grid{padding:0 0 10px;max-width:none}
+.card .wo{font-size:13px;color:var(--text);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.done .card{border-color:var(--coral)}
+.done.hide{display:none}
 .grid{max-width:var(--maxw);margin:0 auto;padding:14px var(--pad) 80px;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap)}
 .card{background:var(--surf);border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--coral)}
@@ -139,6 +148,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
   <div class="stats" id="stats"></div>
 </section>
 
+<section class="done" id="doneSec"><div class="dhd"><h2 data-ih="doneH">Already made <span>for Salmon</span></h2><p data-i="doneSub">Suppliers who already made samples or orders for us — photos of our items on the cover.</p></div><div class="grid" id="done"></div></section>
 <div class="filters" id="cats"></div>
 <div class="filters">
   <select class="sel" id="fStatus"><option value="" data-i="allStatuses">All statuses</option></select>
@@ -165,7 +175,7 @@ const I18N={
 en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…",theme:"Dark / light theme",add:"+ Add supplier",
  h1:'Who makes <span>what</span> for Salmon',lead:"All our China suppliers in one place — Canton Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.",
  sortName:"Sort: A–Z",sortRecent:"Sort: recently updated",sortPhotos:"Sort: with photos first",loading:"Loading suppliers…",
- loadErr:"Couldn't load data.",all:"All",allStatuses:"All statuses",allSources:"All sources",
+ loadErr:"Couldn't load data.",doneH:'Already made <span>for Salmon</span>',doneSub:"Suppliers who already made samples or orders for us — photos of our items on the cover.",all:"All",allStatuses:"All statuses",allSources:"All sources",
  sSup:"suppliers",sCat:"categories",sQuoted:"quoted / sampled / ordered",sPh:"with photos",nothing:"Nothing found",photos:"photos",
  edit:"Edit",price:"Price",lead_t:"Lead time",products:"Products",description:"Description",noDesc:"No description yet — add yours",
  workedOn:"What we did together",notes:"Notes",nextStep:"Next step",contactH:"Contact",person:"Person",email:"Email",
@@ -179,7 +189,7 @@ en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…"
 ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщик, товар, контакт…",theme:"Тёмная / светлая тема",add:"+ Добавить поставщика",
  h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики из Китая в одном месте — Кантонская ярмарка, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
  sortName:"Сортировка: А–Я",sortRecent:"Сортировка: недавно обновлённые",sortPhotos:"Сортировка: сначала с фото",loading:"Загружаем поставщиков…",
- loadErr:"Не удалось загрузить данные.",all:"Все",allStatuses:"Все статусы",allSources:"Все источники",
+ loadErr:"Не удалось загрузить данные.",doneH:'Уже делали <span>для Salmon</span>',doneSub:"Поставщики, которые уже делали для нас образцы или заказы — на обложке фото нашего изделия.",all:"Все",allStatuses:"Все статусы",allSources:"Все источники",
  sSup:"поставщиков",sCat:"категорий",sQuoted:"с ценой / сэмплом / заказом",sPh:"с фото",nothing:"Ничего не найдено",photos:"фото",
  edit:"Редактировать",price:"Цена",lead_t:"Срок",products:"Товары",description:"Описание",noDesc:"Описания пока нет — добавьте своё",
  workedOn:"Что делали вместе",notes:"Заметки",nextStep:"Следующий шаг",contactH:"Контакты",person:"Контакт",email:"Email",
@@ -253,14 +263,20 @@ function render(){
   $("#fSource").innerHTML=`<option value="">${t("allSources")}</option>`+so.map(s=>`<option value="${esc(s)}" ${state.source===s?"selected":""}>${esc(tv(s))}</option>`).join("");
   const nq=DATA.filter(r=>["Quoted","Sample","Ordered","Worked with"].includes(r.status)).length;
   $("#stats").innerHTML=`<div class="stat"><b>${DATA.length}</b>${t("sSup")}</div><div class="stat"><b>${Object.keys(cats).length}</b>${t("sCat")}</div><div class="stat"><b>${nq}</b>${t("sQuoted")}</div><div class="stat"><b>${DATA.filter(r=>photos(r).length).length}</b>${t("sPh")}</div>`;
+  const D=DATA.filter(isDone).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+  $("#doneSec").classList.toggle("hide",!D.length);
+  $("#done").innerHTML=D.map(r=>card(r,1)).join("");
+  $("#done").querySelectorAll(".card").forEach(c=>c.onclick=()=>open(c.dataset.id));
   const L=filtered();
-  $("#grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${t("nothing")}</div>`;
+  $("#grid").innerHTML=L.length?L.map(r=>card(r)).join(""):`<div class="empty">${t("nothing")}</div>`;
   $("#grid").querySelectorAll(".card").forEach(c=>c.onclick=()=>open(c.dataset.id));
 }
-function card(r){
+const DONE_ST=["Sample","Ordered","Worked with"];
+const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim();
+function card(r,d){
   const p=photos(r);
   return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
-  <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>
+  <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(r.price)}</span>`:""}<span class="tag">${esc(tv(r.source))}</span></div></div></article>`;
 }
 function lk(href,label,ico){return href?`<a class="lk" href="${esc(href)}" target="_blank" rel="noopener">${ico} ${esc(label)}</a>`:""}
