@@ -129,7 +129,10 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .qt td{line-height:1.25}.qt .sub{margin-top:3px;line-height:1.3}
 .qcell{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.qt.num .qcell{align-items:flex-end}
 .qcell .tag{display:inline-flex;align-items:center;height:24px;line-height:1;white-space:nowrap}
-.qt th.num,.qt td.num{text-align:right}.qt .php{color:var(--text);font-weight:700}
+.qt th.num,.qt td.num{text-align:right}.qt{table-layout:fixed}.qt td,.qt th{overflow-wrap:anywhere}
+.qview .qt th:nth-child(1){width:27%}.qview .qt th:nth-child(2){width:15%}.qview .qt th:nth-child(3){width:15%}.qview .qt th:nth-child(4){width:12%}.qview .qt th:nth-child(5){width:14%}.qview .qt th:nth-child(6){width:17%}
+.dr .qt th:nth-child(1){width:24%}.dr .qt th:nth-child(2){width:20%}.dr .qt th:nth-child(3){width:16%}.dr .qt th:nth-child(4){width:18%}.dr .qt th:nth-child(5){width:22%}
+.qt th:last-child,.qt td:last-child{padding-left:18px}.qt .php{color:var(--text);font-weight:700}
 /* form */
 .f{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 22px}
 .f label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--mut)}
