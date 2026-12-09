@@ -70,6 +70,11 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .seg button.on{background:var(--coral);color:#fff}
 .seg button:not(.on):hover{color:var(--text);background:var(--surf2)}
 .bar .search{margin-left:0}
+.mono{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:.02em;font-family:inherit}
+.ph .lg.mono{font-size:26px;padding:0}.dlg.mono{font-size:30px;padding:0}
+.gl{border-bottom:1px dotted currentColor;cursor:help}
+.vd{font-weight:700}.vd-Ordered{color:#1f9d6b}.vd-Sample-only{color:#c98a00}.vd-Not-yet{color:var(--mut)}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
 .ph .ph0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--coral);background:var(--surf2)}
 .ph .cnt{position:absolute;right:10px;bottom:10px;background:rgba(35,31,32,.7);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -241,13 +246,15 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 
 <script>
 const API = "https://script.google.com/macros/s/AKfycbwzk68oBX7BJjOGLT31-hDTeBQ_XJqhpV6b5-h1lS5j5783my69pElPm_d5w8_YqOVG/exec";
+const VERDICTS=["","Ordered","Sample only","Not yet"];
+let JIRA_BASE="";// e.g. https://salmon.atlassian.net — set when known
 const STATUSES = ["Contact","Quoted","Sample","Ordered","Worked with","No reply"];
 const FIELDS = [
  ["name","Supplier name",1],["category","Category"],["status","Status"],["source","Source"],["date_met","Date met"],
  ["products","Products",1],["location","Location"],["contact","Contact person"],["email","Email"],["whatsapp","WhatsApp"],["wechat","WeChat ID"],
  ["website","Website"],["catalog","Catalog link"],["alibaba","Alibaba link"],["miro","Miro (booth photos)"],
  ["moq","MOQ"],["price","Price at MOQ (USD)"],["lead_time","Lead time (days)"],["payment","Payment terms"],["priority","Priority"],
- ["next_step","Next step",1],["next_due","Next step due",0,"date"],["last_contact","Last contact",0,"date"],["worked_on","What we did together",1,"ta"],["description","Description (our words)",1,"ta"],["notes","Notes",1,"ta"]];
+ ["next_step","Next step",1],["next_due","Next step due",0,"date"],["last_contact","Last contact",0,"date"],["worked_on","What we did together",1,"ta"],["verdict","Worked with us?",0,"vsel"],["review","Our review",1,"ta"],["description","Description (our words)",1,"ta"],["notes","Notes",1,"ta"]];
 
 const I18N={
 en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…",theme:"Dark / light theme",add:"+ Add supplier",
@@ -275,7 +282,9 @@ en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…"
  f_name:"Supplier name",f_category:"Category",f_status:"Status",f_source:"Source",f_date_met:"Date met",f_products:"Products",f_location:"Location (Country · Province · City)",
  f_contact:"Contact person",f_email:"Email",f_whatsapp:"WhatsApp",f_wechat:"WeChat ID",f_website:"Website",f_catalog:"Catalog link",f_alibaba:"Alibaba link",
  f_miro:"Miro (booth photos)",f_moq:"MOQ",f_price:"Price at MOQ (USD)",f_lead_time:"Lead time (days)",f_payment:"Payment terms",f_priority:"Priority",
- f_next_step:"Next step",f_worked_on:"What we did together",f_description:"Description (our words)",f_notes:"Notes"},
+ f_next_step:"Next step",f_worked_on:"What we did together",f_description:"Description (our words)",f_notes:"Notes",f_verdict:"Worked with us?",f_review:"Our review (one line)",verdictH:"Worked with us?",
+ "Sample only":"Sample only","Not yet":"Not yet",q_ticket:"MERCH ticket (e.g. MERCH-42)",qTicket:"Ticket",ticketAll:"All quotes for",ticketCopy:"Copy link",copied:"Link copied",clearT:"Show all",quotedOn:"quoted",
+ gLanded:"Landed = full cost per piece delivered to Manila: price + shipping + other costs (taxes included when DDP).",gDDP:"DDP = Delivered Duty Paid: the supplier delivers to our door and pays customs and taxes.",gMOQ:"MOQ = minimum order quantity the supplier accepts.",gAct:"Suppliers whose next step is overdue.",gLead:"Production days + shipping days. The estimated arrival also adds sample time and the Chinese New Year pause.",gSample:"Sample approved by photo/video or physically before bulk production."},
 ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщик, товар, контакт…",theme:"Тёмная / светлая тема",add:"+ Добавить поставщика",
  h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики в одном месте — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
  origH:'Где наши <span>поставщики</span>',origSub:"Страна и провинция каждого поставщика — чтобы прикидывать доставку до Манилы. Нажмите, чтобы отфильтровать.",countries:"Страны",provinces:"Китай по провинциям",allCountries:"Все страны",sCtry:"стран",locHint:"China · Zhejiang · Ningbo",
@@ -301,8 +310,10 @@ ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщ
  f_name:"Название поставщика",f_category:"Категория",f_status:"Статус",f_source:"Источник",f_date_met:"Дата знакомства",f_products:"Товары",f_location:"Регион (Страна · Провинция · Город, на английском)",
  f_contact:"Контактное лицо",f_email:"Email",f_whatsapp:"WhatsApp",f_wechat:"WeChat ID",f_website:"Сайт",f_catalog:"Ссылка на каталог",f_alibaba:"Ссылка на Alibaba",
  f_miro:"Miro (фото стенда)",f_moq:"MOQ (мин. тираж)",f_price:"Цена при MOQ (USD)",f_lead_time:"Срок производства (дни)",f_payment:"Условия оплаты",f_priority:"Приоритет",
- f_next_step:"Следующий шаг",f_worked_on:"Что делали вместе",f_description:"Описание (своими словами)",f_notes:"Заметки"}};
-const VAL_RU={
+ f_next_step:"Следующий шаг",f_worked_on:"Что делали вместе",f_description:"Описание (своими словами)",f_notes:"Заметки",f_verdict:"Работали?",f_review:"Наш отзыв (одна строка)",verdictH:"Работали?",
+ q_ticket:"MERCH-тикет (например MERCH-42)",qTicket:"Тикет",ticketAll:"Все котировки по",ticketCopy:"Скопировать ссылку",copied:"Ссылка скопирована",clearT:"Показать все",quotedOn:"котировка от",
+ gLanded:"Landed — полная цена за штуку с доставкой до Манилы: цена + доставка + прочие расходы (при DDP налоги включены).",gDDP:"DDP — поставщик доставляет до двери и сам платит пошлины и налоги.",gMOQ:"MOQ — минимальный тираж, который принимает поставщик.",gAct:"Поставщики, у которых просрочен следующий шаг.",gLead:"Дни производства + дни доставки. Расчётная дата прихода также учитывает сэмпл и паузу на китайский Новый год.",gSample:"Сэмпл одобрен по фото/видео или физически до запуска тиража."}};
+const VAL_RU={"Ordered":"Заказывали","Sample only":"Только сэмпл","Not yet":"Пока нет",
  "Candles & Home Fragrance":"Свечи и ароматы для дома","Leather & Wallets":"Кожа и кошельки","Home Decor & Textiles":"Декор и текстиль для дома",
  "Promo Gifts & Sourcing":"Промо-подарки и сорсинг","Bags & Luggage":"Сумки и багаж","Packaging & Printing":"Упаковка и печать","Awards & Crystal":"Награды и кристалл",
  "Cosmetics & Personal Care":"Косметика и уход","Headwear":"Головные уборы","Lanyards & Accessories":"Ланъярды и аксессуары","Stationery & Office":"Канцелярия и офис",
@@ -316,7 +327,7 @@ function srcL(r){const s=r.source||"";const m=String(r.date_met||"").match(/^(\d
   return tv(s)}
 let LANG=(()=>{try{return localStorage.getItem("mlLang")}catch(e){return null}})()||((navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en");
 const t=k=>(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;
-const TRF=["products","tags","payment","next_step","notes","worked_on","description"];
+const TRF=["products","tags","payment","next_step","notes","worked_on","description","review"];
 let RU_SEED={};
 const gf=(r,k)=>{if(!TRF.includes(k))return r[k]||"";const ru=r[k+"_ru"]||(RU_SEED[r.id]||{})[k]||"";return LANG==="ru"?(ru||r[k]||""):(r[k]||ru)};
 const tv=v=>SRC_LBL[v]||(LANG==="ru"&&VAL_RU[v]?VAL_RU[v]:v);
@@ -354,7 +365,8 @@ function applyStatic(){
 }
 function setLang(l){LANG=l;try{localStorage.setItem("mlLang",l)}catch(e){}applyStatic();if(DATA.length)render();
   if($("#ov").classList.contains("on")){const id=$("#dr").dataset.id;if($("#dr").dataset.mode==="view"&&id)open(id)}}
-let DATA=[], HEAD=[], QUOTES=[], state={cat:"",q:"",status:"",source:"",sort:"name",ctry:"",prov:"",act:false,view:"sup",qprod:"",dl:""};
+let DATA=[], HEAD=[], QUOTES=[], state={cat:"",q:"",status:"",source:"",sort:"name",ctry:"",prov:"",act:false,view:"sup",qprod:"",dl:"",ticket:""};
+{const u=new URLSearchParams(location.search);const tk=u.get("ticket");if(tk){state.ticket=tk.trim().toUpperCase().replace(/\s+/g,"");state.view="q"}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const allPh=r=>String(r.photos||"").split(",").map(s=>s.trim()).filter(Boolean);
@@ -477,26 +489,31 @@ function dlClass(q,dl){const a=arrival(q);if(!a||!dl)return"";const m=diffD(a,dl
 const supOf=q=>DATA.find(r=>r.id===q.supplier_id);
 function qRow(q,withSup){const dl=state.dl,c=dlClass(q,dl),a=arrival(q);const s=supOf(q);
   return `<tr class="qr" data-q="${esc(q.id)}">${withSup?`<td><b>${esc(q.supplier||(s&&s.name)||"")}</b>${s?`<span class="sub">${esc(origLabel(s,1))}</span>`:""}</td>`:""}
-  <td>${esc(q.product)}${q.qty?`<span class="sub">${esc(q.qty)} pcs</span>`:""}</td>
-  <td class="num">${fmt(n_(q.unit_price),q.currency||"USD")}${n_(q.unit_price)!=null&&q.currency!=="PHP"&&(q.currency!=="CNY")?` <span class="php">(${fmt(Math.round(n_(q.unit_price)*(n_(q.fx_usd_php)||64.04)*100)/100,"PHP")})</span>`:""}<span class="sub">${esc([q.incoterm,tv(q.ship_mode)].filter(Boolean).join(" · "))}</span></td>
+  <td>${esc(q.product)}${q.qty?`<span class="sub">${esc(q.qty)} pcs</span>`:""}${q.quote_date?`<span class="sub">${t("quotedOn")} ${esc(q.quote_date)}</span>`:""}${q.ticket?`<span class="sub">${tkLink(q.ticket)}</span>`:""}</td>
+  <td class="num">${fmt(n_(q.unit_price),q.currency||"USD")}${n_(q.unit_price)!=null&&q.currency!=="PHP"&&(q.currency!=="CNY")?` <span class="php">(${fmt(Math.round(n_(q.unit_price)*(n_(q.fx_usd_php)||64.04)*100)/100,"PHP")})</span>`:""}<span class="sub">${[q.incoterm==="DDP"?gl("DDP","gDDP"):esc(q.incoterm||""),esc(tv(q.ship_mode||""))].filter(Boolean).join(" · ")}</span></td>
   <td class="num"><span class="big">${fmt(n_(q.landed_usd),"USD")}</span>${n_(q.landed_php)!=null?`<span class="sub">(${fmt(n_(q.landed_php),"PHP")})</span>`:""}</td>
   <td class="num">${n_(q.prod_days)!=null||n_(q.ship_days)!=null?`${n_(q.prod_days)??"—"} + ${n_(q.ship_days)??"—"} ${t("days")}`:"—"}${a?`<span class="sub">${c?`<i class="dl ${c}"></i>`:""}${t("arrive")} ${esc(a.slice(5))}</span>`:""}</td>
-  <td><div class="qcell">${q.sample_ok==="yes"?`<span class="tag">✓ ${t("sampleYes")}</span>`:`<span class="tag smp">${t("sampleNo")}</span>`}<span class="sub" style="margin:0">${esc(tv(q.status||""))}${q.quote_date?" · "+esc(q.quote_date):""}</span></div></td></tr>`}
-function qTable(L,withSup){return `<table class="qt"><thead><tr>${withSup?`<th>${t("qSupplier")}</th>`:""}<th>${t("qProduct")}</th><th class="num">${t("qPrice")}</th><th class="num">${t("qLanded")}</th><th class="num">${t("qLeadH")}</th><th>${t("qSample")}</th></tr></thead><tbody>${L.map(q=>qRow(q,withSup)).join("")}</tbody></table>`}
+  <td><div class="qcell">${q.sample_ok==="yes"?`<span class="tag">✓ ${t("sampleYes")}</span>`:`<span class="tag smp">${t("sampleNo")}</span>`}<span class="sub" style="margin:0">${esc(tv(q.status||""))}</span></div></td></tr>`}
+function qTable(L,withSup){return `<table class="qt"><thead><tr>${withSup?`<th>${t("qSupplier")}</th>`:""}<th>${t("qProduct")}</th><th class="num">${t("qPrice")}</th><th class="num">${gl(t("qLanded"),"gLanded")}</th><th class="num">${gl(t("qLeadH"),"gLead")}</th><th>${gl(t("qSample"),"gSample")}</th></tr></thead><tbody>${L.map(q=>qRow(q,withSup)).join("")}</tbody></table>`}
 function bindQ(root){root.querySelectorAll("tr.qr").forEach(tr=>tr.onclick=()=>{const q=QUOTES.find(x=>x.id===tr.dataset.q);if(q)editQuote(q)})}
 const pKey=q=>String(q.product||"").trim();
+const tkNorm=x=>String(x||"").trim().toUpperCase().replace(/\s+/g,"");
+const tkUrl=tk=>location.origin+location.pathname+"?ticket="+encodeURIComponent(tkNorm(tk));
+const tkLink=tk=>{tk=tkNorm(tk);return JIRA_BASE?`<a href="${esc(JIRA_BASE.replace(/\/$/,"")+"/browse/"+tk)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🎫 ${esc(tk)}</a>`:`<a href="${esc(tkUrl(tk))}" onclick="event.stopPropagation()">🎫 ${esc(tk)}</a>`};
 function renderQuotes(){
   const prods=[...new Set(QUOTES.map(pKey).filter(Boolean))].sort();
-  const L=QUOTES.filter(q=>!state.qprod||pKey(q)===state.qprod);
+  const L=QUOTES.filter(q=>(!state.qprod||pKey(q)===state.qprod)&&(!state.ticket||tkNorm(q.ticket)===state.ticket));
   const groups={};L.forEach(q=>(groups[pKey(q)]=groups[pKey(q)]||[]).push(q));
   const byL=(a,b)=>(n_(a.landed_php)??1e12)-(n_(b.landed_php)??1e12);
   $("#qview").innerHTML=`<div class="qbar"><select class="sel" id="qProd"><option value="">${t("allProducts")}</option>${prods.map(p=>`<option ${p===state.qprod?"selected":""}>${esc(p)}</option>`).join("")}</select>
    <label>${t("deadline")} <input type="date" id="qDl" value="${esc(state.dl)}"></label><span style="color:var(--mut);font-size:12px">${t("deadlineHint")} · <i class="dl g"></i>${t("okDl")} <i class="dl y"></i>${t("tightDl")} <i class="dl r"></i>${t("lateDl")}</span></div>`+
+   (state.ticket?`<div class="tbar"><b>🎫 ${t("ticketAll")} ${esc(state.ticket)}</b>${JIRA_BASE?tkLink(state.ticket):""}<span class="sp"></span><button class="lk" id="tCopy">📋 ${t("ticketCopy")}</button><button class="lk" id="tClr">× ${t("clearT")}</button></div>`:"")+
    (L.length?Object.keys(groups).sort().map(p=>`<div class="grp"><h3>${esc(p)}</h3>${qTable(groups[p].sort(byL),1)}</div>`).join(""):`<div class="empty">${t("noQuotes")}</div>`);
   $("#qProd").onchange=e=>{state.qprod=e.target.value;render()};$("#qDl").onchange=e=>{state.dl=e.target.value;render()};
   bindQ($("#qview"));
+  if(state.ticket){$("#tCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(tkUrl(state.ticket));toast(t("copied"))};$("#tClr").onclick=()=>{state.ticket="";history.replaceState(null,"",location.pathname);render()}}
 }
-const QF=[["product",1],["qty"],["unit_price"],["currency",0,"sel",["USD","CNY","PHP"]],["incoterm",0,"sel",["DDP","DAP","CIF","FOB","EXW"]],["ship_mode",0,"sel",["Air","Express","Sea"]],
+const QF=[["product",1],["ticket"],["qty"],["unit_price"],["currency",0,"sel",["USD","CNY","PHP"]],["incoterm",0,"sel",["DDP","DAP","CIF","FOB","EXW"]],["ship_mode",0,"sel",["Air","Express","Sea"]],
  ["freight_total"],["other_costs"],["prod_days"],["ship_days"],["sample_days"],["sample_ok",0,"sel",["no","yes"]],["sample_link",1],["quote_date",0,"date"],["status",0,"sel",["Active","Chosen","Ordered","Delivered","Lost"]],
  ["order_date",0,"date"],["shipped_date",0,"date"],["received_date",0,"date"],["actual_ship_cost_usd"],["notes",1,"ta"]];
 const lastFx=()=>{const q=[...QUOTES].filter(x=>n_(x.fx_usd_php)).sort((a,b)=>String(b.fx_date).localeCompare(String(a.fx_date)))[0];return q?{r:q.fx_usd_php,d:q.fx_date}:{r:"64.04",d:"2026-12-06"}};
@@ -533,11 +550,22 @@ const priceL=p=>{p=String(p||"").trim();if(!p)return"";if(/₱|php|peso|cny|rmb|
 const DONE_ST=["Sample","Ordered","Worked with"];
 const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim();
 function agTags(r){const g=agGeo(r);return [["agWork",g.w],["agLegal",g.l],["agProd",g.p]].filter(x=>x[1].length).map(([k,a])=>`<span class="tag" title="${esc(t(k))}: ${esc(a.map(cN).join(", "))}">${t(k+"S")} ${geoF(a)}</span>`).join("")}
+const PLACE=new Set("ningbo guangzhou shenzhen xiamen yiwu wenzhou hangzhou shanghai fuzhou dongguan yangzhou jinhua zhejiang jiangsu fujian anhui hubei jiangxi shandong hebei henan nanchang ganzhou suzhou xuzhou anshan dandong haicheng zhangjiagang wuyi yongkang shaoxing zhengzhou xi'an quanzhou kunshan hefei changzhou shijiazhuang tonglu dongyang wuhan beijing china-base".split(" "));
+const GEN=new Set("co co. ltd ltd. limited inc inc. corp corp. company the and & of imp exp imp. exp. import export trade trading international industrial industry industries technology tech tech. science group products product manufactory manufacturing mfg arts crafts supply chain e-commerce holdings holding enterprise enterprises fashion fashional".split(" "));
+function monoTxt(r){const nm=String(r.name||"?").replace(/\(.*?\)/g," ").replace(/[,]/g," ");let w=nm.split(/\s+/).filter(Boolean);while(w.length>1&&PLACE.has(w[0].toLowerCase()))w.shift();
+  const sig=w.filter(x=>!GEN.has(x.toLowerCase())&&/[A-Za-z0-9]/.test(x));const a=sig[0]||w[0]||"?";
+  const c=a.replace(/[^A-Za-z0-9&]/g,"")||"?";if(/^[A-Z0-9&]{2,4}$/.test(c))return c;if(/^[A-Z0-9&]{5,}$/.test(c))return c.replace(/&/g,"").slice(0,2);
+  const c2=sig[1]?sig[1].replace(/[^A-Za-z0-9]/g,""):"";return c[0].toUpperCase()+(c2?c2[0].toUpperCase():(c[1]||"").toLowerCase())}
+const MONO_C=["#311754","#231F20","#F05A5A"];
+function monoC(r){let h=0;for(const c of String(r.id||r.name))h=(h*31+c.charCodeAt(0))>>>0;return MONO_C[h%MONO_C.length]}
+const monoHtml=(r,cls)=>`<span class="${cls} mono" style="background:${monoC(r)}">${esc(monoTxt(r))}</span>`;
+const gl=(txt,key)=>`<span class="gl" title="${esc(t(key))}" data-gl="${key}">${txt}</span>`;
+const vdTag=r=>r.verdict&&r.verdict!=="Not yet"?`<span class="tag vd vd-${esc(r.verdict.replace(/ /g,"-"))}">${r.verdict==="Ordered"?"✓":"◐"} ${esc(tv(r.verdict))}</span>`:"";
 function card(r,d){
   const p=photos(r);
-  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:""}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`})()}${(()=>{const G=groups(r).filter(g=>g.name);return G.length>1?`<span class="cnt">${G.length} ${t("itemsN")} · ${p.length} ${t("photos")}</span>`:p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""})()}</div>
+  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:monoHtml(r,"lg")}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0 mono" style="background:${monoC(r)};color:#fff">${esc(monoTxt(r))}</div>`})()}${(()=>{const G=groups(r).filter(g=>g.name);return G.length>1?`<span class="cnt">${G.length} ${t("itemsN")} · ${p.length} ${t("photos")}</span>`:p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""})()}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
-  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
+  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${vdTag(r)}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">${gl("MOQ","gMOQ")} ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
 }
 function lk(href,label,ico){return href?`<a class="lk" href="${esc(href)}" target="_blank" rel="noopener">${ico} ${esc(label)}</a>`:""}
 function open(id){
@@ -545,13 +573,14 @@ function open(id){
   const wa=String(r.whatsapp||"").replace(/[^\d]/g,"");
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
   ${p.length?`<div class="gal" id="galw"></div>`:""}
-  <div class="db"><div class="cat">${esc(tv(r.category))}</div><div class="dtt">${logoOf(r)?`<img class="dlg" src="${esc(logoOf(r))}" alt="">`:""}<h2>${esc(r.name)}</h2></div>
+  <div class="db"><div class="cat">${esc(tv(r.category))}</div><div class="dtt">${logoOf(r)?`<img class="dlg" src="${esc(logoOf(r))}" alt="">`:monoHtml(r,"dlg")}<h2>${esc(r.name)}</h2></div>
    <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span>${isAg(r)?"":`<span class="tag">${esc(origLabel(r))}</span>`}</div>
    ${isAg(r)?(()=>{const g=agGeo(r);return `<div class="kv"><div><small>${t("agWork")}</small><b>${esc(geoL(g.w)||"—")}</b></div><div><small>${t("agLegal")}</small><b>${esc(geoL(g.l)||"—")}</b></div><div><small>${t("agProd")}</small><b>${esc(geoL(g.p)||"—")}</b></div></div>`})():""}
    <div class="kv" ${isAg(r)?'style="display:none"':""}><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(priceL(r.price)||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
    <div class="sec"><h4>${t("products")}</h4><p>${esc(gf(r,"products")||"—")}</p></div>
    <div class="sec"><h4>${t("description")}</h4><p>${gf(r,"description")?esc(gf(r,"description")):`<span class="ph-empty">${t("noDesc")}</span>`}</p></div>
    <div class="sec"><h4>${isAg(r)?t("agProjects"):t("workedOn")}</h4><p>${gf(r,"worked_on")?esc(gf(r,"worked_on")):'<span class="ph-empty">—</span>'}</p></div>
+   ${r.verdict||gf(r,"review")?`<div class="sec"><h4>${t("verdictH")}</h4><p>${r.verdict?`<span class="vd vd-${esc(r.verdict.replace(/ /g,"-"))}">${esc(tv(r.verdict))}</span>`:""}${r.verdict&&gf(r,"review")?" — ":""}${esc(gf(r,"review")||"")}</p></div>`:""}
    ${gf(r,"notes")?`<div class="sec"><h4>${t("notes")}</h4><p>${esc(gf(r,"notes"))}</p></div>`:""}
    ${gf(r,"next_step")||r.next_due?`<div class="sec"><h4>${t("nextStep")}${r.next_due?` · ${esc(r.next_due)}${isOver(r)?` <span class="tag over">⚠ ${t("overdue")}</span>`:""}`:""}</h4><p>${esc(gf(r,"next_step")||"")}</p></div>`:""}
    <div class="sec"><h4>${t("quotesH")}</h4>${(()=>{const L=QUOTES.filter(q=>q.supplier_id===r.id);return L.length?qTable(L,0):`<p class="ph-empty">${t("noQuotes")}</p>`})()}<p style="margin-top:8px"><button class="lk" id="addq">${t("addQuote")}</button></p></div>${gf(r,"payment")?`<div class="sec"><h4>${t("f_payment")}</h4><p>${esc(gf(r,"payment"))}</p></div>`:""}
@@ -596,6 +625,7 @@ function edit(r){
   const ruF=k=>LANG==="ru"&&TRF.includes(k);
   const inp=([k,l0,w,ty])=>{const v=esc(ruF(k)?gf(r,k):(r[k]||""));const l=t("f_"+k);
     if(k==="status")return `<label>${l}<select name="${k}">${STATUSES.map(s=>`<option value="${s}" ${r[k]===s?"selected":""}>${esc(tv(s))}</option>`).join("")}</select></label>`;
+    if(k==="verdict")return `<label>${l}<select name="${k}">${VERDICTS.map(s=>`<option value="${s}" ${(r[k]||"")===s?"selected":""}>${s?esc(tv(s)):"—"}</option>`).join("")}</select></label>`;
     if(k==="category")return `<label>${l}<input name="${k}" list="catl" value="${v}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">${LANG==="ru"?esc(tv(c)):""}</option>`).join("")}</datalist></label>`;
     return `<label class="${w?"w":""}">${l}${ty==="ta"?`<textarea name="${k}">${v}</textarea>`:`<input name="${k}" ${ty==="date"?'type="date"':""} value="${v}"${k==="location"?` placeholder="${isAg(r)?"Works: Russia, China | Legal: Hong Kong | Production: China":t("locHint")}"`:""}>`}</label>`};
   $("#dr").className="dr";$("#dr").dataset.mode="edit";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><b>${r.id?t("editSup"):t("newSup")}</b><div class="sp"></div><button class="btn coral" id="sv">${t("save")}</button></div>
@@ -632,7 +662,8 @@ $("#q").oninput=e=>{state.q=e.target.value;render()};
 $("#fStatus").onchange=e=>{state.status=e.target.value;render()};
 $("#fSource").onchange=e=>{state.source=e.target.value;render()};
 $("#fSort").onchange=e=>{state.sort=e.target.value;render()};
-$("#fAct").onclick=()=>{state.act=!state.act;render()};
+$("#fAct").onclick=()=>{state.act=!state.act;render()};$("#fAct").title=t("gAct");
+document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest(".gl");if(g&&matchMedia("(hover:none)").matches){e.stopPropagation();e.preventDefault();toast(t(g.dataset.gl))}},true);
 $("#vQ").onclick=()=>{state.view=state.view==="q"?"sup":"q";render()};
 $("#vA").onclick=()=>{state.view=state.view==="ag"?"sup":"ag";render()};
 $("#seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;state.view=v;render();
