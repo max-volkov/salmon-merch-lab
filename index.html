@@ -97,6 +97,22 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .ga.l{left:12px}.ga.r{right:12px}.ga:hover{background:var(--coral)}
 .gc{position:absolute;right:12px;bottom:12px;background:rgba(22,22,26,.7);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
 .gt{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.irail{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:12px}
+.irail button{all:unset;cursor:pointer;border-radius:14px;overflow:hidden;background:var(--surf);border:1px solid var(--line);display:flex;flex-direction:column}
+.irail button.on{outline:2px solid var(--coral);outline-offset:-1px}
+.irail img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.irail .il{padding:7px 9px 8px;font-size:12px;line-height:1.25}
+.irail .il b{display:block;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irail .il span{color:var(--mut)}
+.gbox{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px;align-items:start}
+.gbox.one{grid-template-columns:minmax(0,1fr)}
+.gbox .gt{flex-direction:column;margin-top:0;overflow-y:auto;overflow-x:hidden;max-height:min(70vh,620px);padding:0}
+.gbox .gt img{width:76px;height:76px}
+.gcap{margin-top:10px;font-weight:700;font-size:15px}.gcap span{color:var(--mut);font-weight:600;font-size:13px;margin-left:8px}
+.ph .cnt{white-space:nowrap}
+.thumbs .t .it{width:100%;font-size:11px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--text);margin-top:4px;box-sizing:border-box}
+.upitem{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13px;color:var(--mut)}
+.upitem input{flex:1;max-width:280px}
 .gt img{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.55;border:2px solid transparent;flex:none}
 .gt img.on{opacity:1;border-color:var(--coral)}
 .lb .ga{position:fixed}
@@ -155,7 +171,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .f input,.f select,.f textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--text);background:var(--surf)}
 .f textarea{min-height:80px;resize:vertical}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.thumbs .t{position:relative}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.thumbs .t{position:relative;width:84px}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
 .thumbs button{position:absolute;top:-6px;right:-6px;border:0;background:var(--coral);color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:80;display:none}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:90;display:none;align-items:center;justify-content:center;cursor:zoom-out}
@@ -168,7 +184,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 @media (min-width:2900px){:root{--maxw:2800px;--cols:8}}
 @media (max-width:1180px){:root{--cols:3}}
 @media (max-width:860px){:root{--cols:2;--pad:16px;--gap:12px}.cb{padding:12px}.nm{font-size:15px}}
-@media (max-width:760px){.seg{order:4;flex:1 1 100%;margin-left:0;justify-content:space-between}.seg button{flex:1;justify-content:center;padding:8px 6px;font-size:13px}.bar{flex-wrap:wrap;gap:10px}.search{min-width:0;flex:1 1 100%;order:3;padding:8px 14px}.kv{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}.bar .t{display:none}
+@media (max-width:760px){.gbox{grid-template-columns:minmax(0,1fr)}.gbox .gt{flex-direction:row;max-height:none;overflow-x:auto;padding:0 12px 4px}.gbox .gt img{width:64px;height:64px}.irail{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));padding:12px 12px 0}.seg{order:4;flex:1 1 100%;margin-left:0;justify-content:space-between}.seg button{flex:1;justify-content:center;padding:8px 6px;font-size:13px}.bar{flex-wrap:wrap;gap:10px}.search{min-width:0;flex:1 1 100%;order:3;padding:8px 14px}.kv{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}.bar .t{display:none}
  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}
  .dr{width:100%}.gal{padding:0}.gv{border-radius:0}.gt{padding:0 12px 4px}.db{padding:16px}.db h2{font-size:24px}.dh{padding:10px 14px}
  .ga{width:38px;height:38px}.stat{padding:8px 12px}.stat b{font-size:18px}}
@@ -238,7 +254,7 @@ en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…"
  h1:'Who makes <span>what</span> for Salmon',lead:"All our suppliers in one place — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.",
  origH:'Where our <span>suppliers</span> are',origSub:"Country and province of each supplier — useful to estimate shipping to Manila. Click to filter.",countries:"Countries",provinces:"China by province",allCountries:"All countries",sCtry:"countries",locHint:"China · Zhejiang · Ningbo",
  pinH:"Team PIN",pinP:"Enter the team PIN to save changes. It is remembered in this browser.",pinBad:"Wrong PIN",cancel:"Cancel",ok:"OK",
- needAct:"Needs action",agenciesV:"Agencies",segSup:"Suppliers",sAg:"agencies",agH:"Agencies <span>we work with</span>",agSub:"Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.",agWork:"Works in",agLegal:"Legal entity",agProd:"Production",agWorkS:"Works",agLegalS:"Legal",agProdS:"Made in",agProjects:"Projects with Salmon","Agencies":"Agencies",quotesV:"Quotes",backV:"Suppliers",quotesH:"Quotes",noQuotes:"No quotes yet",addQuote:"+ Add quote",
+ needAct:"Needs action",agenciesV:"Agencies",segSup:"Suppliers",itemsN:"items",otherItem:"Other",newPhotosItem:"Item for new photos",itemPh:"Item, e.g. Backpack",sAg:"agencies",agH:"Agencies <span>we work with</span>",agSub:"Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.",agWork:"Works in",agLegal:"Legal entity",agProd:"Production",agWorkS:"Works",agLegalS:"Legal",agProdS:"Made in",agProjects:"Projects with Salmon","Agencies":"Agencies",quotesV:"Quotes",backV:"Suppliers",quotesH:"Quotes",noQuotes:"No quotes yet",addQuote:"+ Add quote",
  qProduct:"Product",qQty:"Qty",qPrice:"Quoted price",qTerms:"Terms",qLanded:"Landed / pc",qLead:"Lead time",qLeadH:"Production + shipping",qDate:"Quoted",qSample:"Sample",qStatus:"Status",qSupplier:"Supplier",
  days:"d",deadline:"Deliver by",deadlineHint:"if ordered today, incl. sample and Chinese New Year pause",allProducts:"All products",
  okDl:"on time",tightDl:"tight",lateDl:"late",arrive:"arrives ~",overdue:"overdue",sampleNo:"sample not approved",sampleYes:"sample OK",
@@ -264,7 +280,7 @@ ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщ
  h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики в одном месте — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
  origH:'Где наши <span>поставщики</span>',origSub:"Страна и провинция каждого поставщика — чтобы прикидывать доставку до Манилы. Нажмите, чтобы отфильтровать.",countries:"Страны",provinces:"Китай по провинциям",allCountries:"Все страны",sCtry:"стран",locHint:"China · Zhejiang · Ningbo",
  pinH:"Пин-код команды",pinP:"Введите пин-код, чтобы сохранять изменения. Браузер его запомнит.",pinBad:"Неверный пин-код",cancel:"Отмена",ok:"ОК",
- needAct:"Нужно действие",agenciesV:"Агентства",segSup:"Поставщики",sAg:"агентств",agH:"Агентства, <span>с которыми работаем</span>",agSub:"Партнёры полного цикла: ведут проект целиком — дизайн, поиск, производство. В карточке видно, где они работают, где юрлицо и где производство.",agWork:"Работают",agLegal:"Юрлицо",agProd:"Производство",agWorkS:"Работают",agLegalS:"Юрлицо",agProdS:"Производство",agProjects:"Проекты с Salmon",quotesV:"Котировки",backV:"Поставщики",quotesH:"Котировки",noQuotes:"Котировок пока нет",addQuote:"+ Добавить котировку",
+ needAct:"Нужно действие",agenciesV:"Агентства",segSup:"Поставщики",itemsN:"товаров",otherItem:"Другое",newPhotosItem:"Товар для новых фото",itemPh:"Товар, например Рюкзак",sAg:"агентств",agH:"Агентства, <span>с которыми работаем</span>",agSub:"Партнёры полного цикла: ведут проект целиком — дизайн, поиск, производство. В карточке видно, где они работают, где юрлицо и где производство.",agWork:"Работают",agLegal:"Юрлицо",agProd:"Производство",agWorkS:"Работают",agLegalS:"Юрлицо",agProdS:"Производство",agProjects:"Проекты с Salmon",quotesV:"Котировки",backV:"Поставщики",quotesH:"Котировки",noQuotes:"Котировок пока нет",addQuote:"+ Добавить котировку",
  qProduct:"Товар",qQty:"Кол-во",qPrice:"Цена поставщика",qTerms:"Условия",qLanded:"До Манилы / шт",qLead:"Срок",qLeadH:"Произв. + доставка",qDate:"Дата",qSample:"Сэмпл",qStatus:"Статус",qSupplier:"Поставщик",
  days:"дн.",deadline:"Нужно к дате",deadlineHint:"если заказать сегодня, с учётом сэмпла и паузы на Китайский Новый год",allProducts:"Все товары",
  okDl:"успевает",tightDl:"впритык",lateDl:"не успевает",arrive:"прибытие ~",overdue:"просрочено",sampleNo:"сэмпл не одобрен",sampleYes:"сэмпл ок",
@@ -343,6 +359,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const allPh=r=>String(r.photos||"").split(",").map(s=>s.trim()).filter(Boolean);
 const photos=r=>allPh(r).filter(u=>!/#logo$/.test(u));
+// a photo can be tagged with the item it shows: URL#item=<name>
+const phItem=u=>{const m=String(u).match(/#item=(.*)$/);return m?decodeURIComponent(m[1]):""};
+const phBase=u=>String(u).replace(/#.*$/,"");
+const withItem=(u,it)=>phBase(u)+(it&&it.trim()?"#item="+encodeURIComponent(it.trim()):"");
+function groups(r){const G=[],ix={};photos(r).forEach(u=>{const k=phItem(u);if(!(k in ix)){ix[k]=G.length;G.push({name:k,p:[]})}G[ix[k]].p.push(u)});
+  const o=G.findIndex(g=>!g.name);if(o>0&&G.length>1)G.push(G.splice(o,1)[0]);return G}
 const logoOf=r=>allPh(r).find(u=>/#logo$/.test(u))||"";
 // "@handle" or "Telegram @handle" -> t.me link; ignores emails
 const TG_RE=/(^|[\s(—:,;/])@([A-Za-z][A-Za-z0-9_]{3,31})\b/g;
@@ -513,7 +535,7 @@ const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim
 function agTags(r){const g=agGeo(r);return [["agWork",g.w],["agLegal",g.l],["agProd",g.p]].filter(x=>x[1].length).map(([k,a])=>`<span class="tag" title="${esc(t(k))}: ${esc(a.map(cN).join(", "))}">${t(k+"S")} ${geoF(a)}</span>`).join("")}
 function card(r,d){
   const p=photos(r);
-  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:""}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`})()}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
+  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:""}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`})()}${(()=>{const G=groups(r).filter(g=>g.name);return G.length>1?`<span class="cnt">${G.length} ${t("itemsN")} · ${p.length} ${t("photos")}</span>`:p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""})()}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
 }
@@ -522,7 +544,7 @@ function open(id){
   const r=DATA.find(x=>x.id===id);if(!r)return;const p=photos(r);
   const wa=String(r.whatsapp||"").replace(/[^\d]/g,"");
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
-  ${p.length?`<div class="gal"><div class="gv" id="gv"><img id="gi" src="${esc(p[0])}" alt="">${p.length>1?`<button class="ga l" id="gp">‹</button><button class="ga r" id="gn">›</button><span class="gc" id="gcn">1 / ${p.length}</span>`:""}</div>${p.length>1?`<div class="gt" id="gt">${p.map((u,i)=>`<img loading="lazy" data-i="${i}" class="${i?"":"on"}" src="${esc(u)}" alt="">`).join("")}</div>`:""}</div>`:""}
+  ${p.length?`<div class="gal" id="galw"></div>`:""}
   <div class="db"><div class="cat">${esc(tv(r.category))}</div><div class="dtt">${logoOf(r)?`<img class="dlg" src="${esc(logoOf(r))}" alt="">`:""}<h2>${esc(r.name)}</h2></div>
    <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span>${isAg(r)?"":`<span class="tag">${esc(origLabel(r))}</span>`}</div>
    ${isAg(r)?(()=>{const g=agGeo(r);return `<div class="kv"><div><small>${t("agWork")}</small><b>${esc(geoL(g.w)||"—")}</b></div><div><small>${t("agLegal")}</small><b>${esc(geoL(g.l)||"—")}</b></div><div><small>${t("agProd")}</small><b>${esc(geoL(g.p)||"—")}</b></div></div>`})():""}
@@ -543,10 +565,16 @@ function open(id){
   $("#cl").onclick=close;$("#ed").onclick=()=>edit(r);bindQ($("#dr"));$("#addq").onclick=()=>editQuote(null,r);
   const cw=$("#cpw");if(cw)cw.onclick=()=>{navigator.clipboard?.writeText(r.wechat);toast(t("wechatCopied"))};
   GAL={p,i:0};
-  if(p.length){$("#gi").onclick=()=>{$("#lbi").src=p[GAL.i];$("#lb").style.display="flex"};
-    if(p.length>1){$("#gp").onclick=()=>go(-1);$("#gn").onclick=()=>go(1);$("#gt").querySelectorAll("img").forEach(t=>t.onclick=()=>show(+t.dataset.i));
-      let sx=null;const gv=$("#gv");gv.ontouchstart=e=>sx=e.touches[0].clientX;gv.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null}}}
+  if(p.length)renderGal(groups(r),0);
 }
+function renderGal(G,gi){const g=G[gi],p=g.p;GAL={p,i:0};const multi=G.length>1;
+  $("#galw").innerHTML=(multi?`<div class="irail">${G.map((x,k)=>`<button class="${k===gi?"on":""}" data-k="${k}"><img loading="lazy" src="${esc(x.p[0])}" alt=""><div class="il"><b>${esc(x.name||t("otherItem"))}</b><span>${x.p.length} ${t("photos")}</span></div></button>`).join("")}</div>`:"")+
+  `<div class="gbox ${p.length>1?"":"one"}"><div class="gv" id="gv"><img id="gi" src="${esc(p[0])}" alt="">${p.length>1?`<button class="ga l" id="gp">‹</button><button class="ga r" id="gn">›</button><span class="gc" id="gcn">1 / ${p.length}</span>`:""}</div>${p.length>1?`<div class="gt" id="gt">${p.map((u,i)=>`<img loading="lazy" data-i="${i}" class="${i?"":"on"}" src="${esc(u)}" alt="">`).join("")}</div>`:""}</div>`+
+  (multi||g.name?`<div class="gcap">${esc(g.name||t("otherItem"))}<span>${p.length} ${t("photos")}</span></div>`:"");
+  $("#galw").querySelectorAll(".irail button").forEach(b=>b.onclick=()=>renderGal(G,+b.dataset.k));
+  $("#gi").onclick=()=>{$("#lbi").src=GAL.p[GAL.i];$("#lb").style.display="flex"};
+  if(p.length>1){$("#gp").onclick=()=>go(-1);$("#gn").onclick=()=>go(1);$("#gt").querySelectorAll("img").forEach(x=>x.onclick=()=>show(+x.dataset.i));
+    let sx=null;const gv=$("#gv");gv.ontouchstart=e=>sx=e.touches[0].clientX;gv.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null}}}
 let GAL={p:[],i:0};
 function show(i){const n=GAL.p.length;if(!n)return;GAL.i=(i+n)%n;const u=GAL.p[GAL.i];const gi=$("#gi");if(gi)gi.src=u;const c=$("#gcn");if(c)c.textContent=(GAL.i+1)+" / "+n;
   document.querySelectorAll("#gt img").forEach((t,k)=>t.classList.toggle("on",k===GAL.i));if($("#lb").style.display==="flex")$("#lbi").src=u}
@@ -574,14 +602,16 @@ function edit(r){
   <form class="f" id="fm">
    <label class="w">${t("yourName")}<input name="__user" value="${esc(store.get("mlUser")||"")}" placeholder="${t("yourNamePh")}"></label>
    ${FIELDS.map(inp).join("")}
-   <label class="w">${t("photosF")}<div class="thumbs" id="th"></div><input type="file" id="up" accept="image/*" multiple></label>
+   <label class="w">${t("photosF")}<div class="thumbs" id="th"></div><div class="upitem">${t("newPhotosItem")}<input id="upit" list="itl" placeholder="${t("itemPh")}"></div><datalist id="itl"></datalist><input type="file" id="up" accept="image/*" multiple></label>
   </form>`;
-  const th=()=>{$("#th").innerHTML=ph.map((u,i)=>`<div class="t"><img src="${esc(u)}"><button type="button" data-i="${i}">×</button></div>`).join("");
-    $("#th").querySelectorAll("button").forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.i,1);th()})};th();
+  const th=()=>{const names=[...new Set(ph.map(phItem).filter(Boolean))];$("#itl").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");
+    $("#th").innerHTML=ph.map((u,i)=>`<div class="t"><img src="${esc(u)}"><button type="button" data-i="${i}">×</button><input class="it" data-i="${i}" list="itl" value="${esc(phItem(u))}" placeholder="${t("itemPh")}"></div>`).join("");
+    $("#th").querySelectorAll("button").forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.i,1);th()});
+    $("#th").querySelectorAll("input.it").forEach(x=>x.onchange=()=>{ph[+x.dataset.i]=withItem(ph[+x.dataset.i],x.value);th()})};th();
   $("#cl").onclick=()=>r.id?open(r.id):close();
   $("#up").onchange=async e=>{
     for(const f of e.target.files){toast(t("uploading")+" "+f.name+"…");
-      try{const b64=await shrink(f);const j=await post({action:"upload",data:b64,mime:"image/jpeg",name:f.name});ph.push(j.url);th()}catch(err){toast(t("upFail")+": "+err.message)}}
+      try{const b64=await shrink(f);const j=await post({action:"upload",data:b64,mime:"image/jpeg",name:f.name});ph.push(withItem(j.url,$("#upit").value));th()}catch(err){toast(t("upFail")+": "+err.message)}}
     toast(t("uploaded"));e.target.value="";
   };
   $("#sv").onclick=async()=>{
