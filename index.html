@@ -59,9 +59,9 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .ph{aspect-ratio:4/3;background:var(--surf2);position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph img.lgm{object-fit:contain;background:#fff;padding:12%}
-.ph .lg{position:absolute;left:12px;top:12px;width:76px;height:76px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph .lg{position:absolute;left:10px;top:10px;width:48px;height:48px;padding:4px;border-radius:11px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .ph .lg img{width:100%;height:100%;object-fit:contain}
-.dlg{width:84px;height:84px;padding:6px;border-radius:16px;background:#fff;object-fit:contain;flex:0 0 auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.dlg{width:60px;height:60px;padding:5px;border-radius:13px;background:#fff;object-fit:contain;flex:0 0 auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .dtt{display:flex;gap:16px;align-items:center;margin:12px 0 10px}.dtt h2{margin:0}.db>.cat{display:block;margin-bottom:4px}
 .contact a{color:var(--coral);font-weight:700}
 .seg{display:flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin-left:auto}
@@ -366,7 +366,7 @@ function applyStatic(){
 function setLang(l){LANG=l;try{localStorage.setItem("mlLang",l)}catch(e){}applyStatic();if(DATA.length)render();
   if($("#ov").classList.contains("on")){const id=$("#dr").dataset.id;if($("#dr").dataset.mode==="view"&&id)open(id)}}
 let DATA=[], HEAD=[], QUOTES=[], state={cat:"",q:"",status:"",source:"",sort:"name",ctry:"",prov:"",act:false,view:"sup",qprod:"",dl:"",ticket:""};
-{const u=new URLSearchParams(location.search);const tk=u.get("ticket");if(tk){state.ticket=tk.trim().toUpperCase().replace(/\s+/g,"");state.view="q"}}
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const allPh=r=>String(r.photos||"").split(",").map(s=>s.trim()).filter(Boolean);
@@ -489,7 +489,7 @@ function dlClass(q,dl){const a=arrival(q);if(!a||!dl)return"";const m=diffD(a,dl
 const supOf=q=>DATA.find(r=>r.id===q.supplier_id);
 function qRow(q,withSup){const dl=state.dl,c=dlClass(q,dl),a=arrival(q);const s=supOf(q);
   return `<tr class="qr" data-q="${esc(q.id)}">${withSup?`<td><b>${esc(q.supplier||(s&&s.name)||"")}</b>${s?`<span class="sub">${esc(origLabel(s,1))}</span>`:""}</td>`:""}
-  <td>${esc(q.product)}${q.qty?`<span class="sub">${esc(q.qty)} pcs</span>`:""}${q.quote_date?`<span class="sub">${t("quotedOn")} ${esc(q.quote_date)}</span>`:""}${q.ticket?`<span class="sub">${tkLink(q.ticket)}</span>`:""}</td>
+  <td>${esc(q.product)}${q.qty?`<span class="sub">${esc(q.qty)} pcs</span>`:""}${q.quote_date?`<span class="sub">${t("quotedOn")} ${esc(q.quote_date)}</span>`:""}</td>
   <td class="num">${fmt(n_(q.unit_price),q.currency||"USD")}${n_(q.unit_price)!=null&&q.currency!=="PHP"&&(q.currency!=="CNY")?` <span class="php">(${fmt(Math.round(n_(q.unit_price)*(n_(q.fx_usd_php)||64.04)*100)/100,"PHP")})</span>`:""}<span class="sub">${[q.incoterm==="DDP"?gl("DDP","gDDP"):esc(q.incoterm||""),esc(tv(q.ship_mode||""))].filter(Boolean).join(" · ")}</span></td>
   <td class="num"><span class="big">${fmt(n_(q.landed_usd),"USD")}</span>${n_(q.landed_php)!=null?`<span class="sub">(${fmt(n_(q.landed_php),"PHP")})</span>`:""}</td>
   <td class="num">${n_(q.prod_days)!=null||n_(q.ship_days)!=null?`${n_(q.prod_days)??"—"} + ${n_(q.ship_days)??"—"} ${t("days")}`:"—"}${a?`<span class="sub">${c?`<i class="dl ${c}"></i>`:""}${t("arrive")} ${esc(a.slice(5))}</span>`:""}</td>
@@ -502,19 +502,16 @@ const tkUrl=tk=>location.origin+location.pathname+"?ticket="+encodeURIComponent(
 const tkLink=tk=>{tk=tkNorm(tk);return JIRA_BASE?`<a href="${esc(JIRA_BASE.replace(/\/$/,"")+"/browse/"+tk)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🎫 ${esc(tk)}</a>`:`<a href="${esc(tkUrl(tk))}" onclick="event.stopPropagation()">🎫 ${esc(tk)}</a>`};
 function renderQuotes(){
   const prods=[...new Set(QUOTES.map(pKey).filter(Boolean))].sort();
-  const L=QUOTES.filter(q=>(!state.qprod||pKey(q)===state.qprod)&&(!state.ticket||tkNorm(q.ticket)===state.ticket));
+  const L=QUOTES.filter(q=>(!state.qprod||pKey(q)===state.qprod));
   const groups={};L.forEach(q=>(groups[pKey(q)]=groups[pKey(q)]||[]).push(q));
   const byL=(a,b)=>(n_(a.landed_php)??1e12)-(n_(b.landed_php)??1e12);
   $("#qview").innerHTML=`<div class="qbar"><select class="sel" id="qProd"><option value="">${t("allProducts")}</option>${prods.map(p=>`<option ${p===state.qprod?"selected":""}>${esc(p)}</option>`).join("")}</select>
    <label>${t("deadline")} <input type="date" id="qDl" value="${esc(state.dl)}"></label><span style="color:var(--mut);font-size:12px">${t("deadlineHint")} · <i class="dl g"></i>${t("okDl")} <i class="dl y"></i>${t("tightDl")} <i class="dl r"></i>${t("lateDl")}</span></div>`+
-   (state.ticket?`<div class="tbar"><b>🎫 ${t("ticketAll")} ${esc(state.ticket)}</b>${JIRA_BASE?tkLink(state.ticket):""}<span class="sp"></span><button class="lk" id="tCopy">📋 ${t("ticketCopy")}</button><button class="lk" id="tClr">× ${t("clearT")}</button></div>`:"")+
    (L.length?Object.keys(groups).sort().map(p=>`<div class="grp"><h3>${esc(p)}</h3>${qTable(groups[p].sort(byL),1)}</div>`).join(""):`<div class="empty">${t("noQuotes")}</div>`);
   $("#qProd").onchange=e=>{state.qprod=e.target.value;render()};$("#qDl").onchange=e=>{state.dl=e.target.value;render()};
   bindQ($("#qview"));
-  if(state.ticket&&!window.__tkS){window.__tkS=1;setTimeout(()=>{const y=$("#qview").getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:"smooth"})},300)}
-  if(state.ticket){$("#tCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(tkUrl(state.ticket));toast(t("copied"))};$("#tClr").onclick=()=>{state.ticket="";history.replaceState(null,"",location.pathname);render()}}
 }
-const QF=[["product",1],["ticket"],["qty"],["unit_price"],["currency",0,"sel",["USD","CNY","PHP"]],["incoterm",0,"sel",["DDP","DAP","CIF","FOB","EXW"]],["ship_mode",0,"sel",["Air","Express","Sea"]],
+const QF=[["product",1],["qty"],["unit_price"],["currency",0,"sel",["USD","CNY","PHP"]],["incoterm",0,"sel",["DDP","DAP","CIF","FOB","EXW"]],["ship_mode",0,"sel",["Air","Express","Sea"]],
  ["freight_total"],["other_costs"],["prod_days"],["ship_days"],["sample_days"],["sample_ok",0,"sel",["no","yes"]],["sample_link",1],["quote_date",0,"date"],["status",0,"sel",["Active","Chosen","Ordered","Delivered","Lost"]],
  ["order_date",0,"date"],["shipped_date",0,"date"],["received_date",0,"date"],["actual_ship_cost_usd"],["notes",1,"ta"]];
 const lastFx=()=>{const q=[...QUOTES].filter(x=>n_(x.fx_usd_php)).sort((a,b)=>String(b.fx_date).localeCompare(String(a.fx_date)))[0];return q?{r:q.fx_usd_php,d:q.fx_date}:{r:"64.04",d:"2026-12-06"}};
@@ -564,7 +561,7 @@ const gl=(txt,key)=>`<span class="gl" title="${esc(t(key))}" data-gl="${key}">${
 const vdTag=r=>r.verdict&&r.verdict!=="Not yet"?`<span class="tag vd vd-${esc(r.verdict.replace(/ /g,"-"))}">${r.verdict==="Ordered"?"✓":"◐"} ${esc(tv(r.verdict))}</span>`:"";
 function card(r,d){
   const p=photos(r);
-  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:monoHtml(r,"lg")}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0 mono" style="background:${monoC(r)};color:#fff">${esc(monoTxt(r))}</div>`})()}${(()=>{const G=groups(r).filter(g=>g.name);return G.length>1?`<span class="cnt">${G.length} ${t("itemsN")} · ${p.length} ${t("photos")}</span>`:p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""})()}</div>
+  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:""}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0 mono" style="background:${monoC(r)};color:#fff">${esc(monoTxt(r))}</div>`})()}${(()=>{const G=groups(r).filter(g=>g.name);return G.length>1?`<span class="cnt">${G.length} ${t("itemsN")} · ${p.length} ${t("photos")}</span>`:p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""})()}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">${gl("MOQ","gMOQ")} ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
 }
@@ -574,7 +571,7 @@ function open(id){
   const wa=String(r.whatsapp||"").replace(/[^\d]/g,"");
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
   ${p.length?`<div class="gal" id="galw"></div>`:""}
-  <div class="db"><div class="cat">${esc(tv(r.category))}</div><div class="dtt">${logoOf(r)?`<img class="dlg" src="${esc(logoOf(r))}" alt="">`:monoHtml(r,"dlg")}<h2>${esc(r.name)}</h2></div>
+  <div class="db"><div class="cat">${esc(tv(r.category))}</div><div class="dtt">${logoOf(r)?`<img class="dlg" src="${esc(logoOf(r))}" alt="">`:""}<h2>${esc(r.name)}</h2></div>
    <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span>${isAg(r)?"":`<span class="tag">${esc(origLabel(r))}</span>`}</div>
    ${isAg(r)?(()=>{const g=agGeo(r);return `<div class="kv"><div><small>${t("agWork")}</small><b>${esc(geoL(g.w)||"—")}</b></div><div><small>${t("agLegal")}</small><b>${esc(geoL(g.l)||"—")}</b></div><div><small>${t("agProd")}</small><b>${esc(geoL(g.p)||"—")}</b></div></div>`})():""}
    <div class="kv" ${isAg(r)?'style="display:none"':""}><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(priceL(r.price)||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
