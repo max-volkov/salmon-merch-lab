@@ -55,6 +55,18 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--coral)}
 .ph{aspect-ratio:4/3;background:var(--surf2);position:relative;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph img.lgm{object-fit:contain;background:#fff;padding:12%}
+.ph .lg{position:absolute;left:10px;top:10px;width:54px;height:54px;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph .lg img{width:100%;height:100%;object-fit:contain}
+.dlg{width:64px;height:64px;border-radius:14px;background:#fff;object-fit:contain;flex:0 0 auto;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.dtt{display:flex;gap:14px;align-items:center}
+.contact a{color:var(--coral);font-weight:700}
+.seg{display:flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin-left:auto}
+.seg button{border:0;background:transparent;color:var(--mut);font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.seg button .n{font-size:12px;opacity:.75;font-weight:600}
+.seg button.on{background:var(--coral);color:#fff}
+.seg button:not(.on):hover{color:var(--text);background:var(--surf2)}
+.bar .search{margin-left:0}
 .ph .ph0{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--coral);background:var(--surf2)}
 .ph .cnt{position:absolute;right:10px;bottom:10px;background:rgba(35,31,32,.7);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -153,7 +165,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 @media (min-width:2900px){:root{--maxw:2800px;--cols:8}}
 @media (max-width:1180px){:root{--cols:3}}
 @media (max-width:860px){:root{--cols:2;--pad:16px;--gap:12px}.cb{padding:12px}.nm{font-size:15px}}
-@media (max-width:760px){.bar{flex-wrap:wrap;gap:10px}.search{min-width:0;flex:1 1 100%;order:3;padding:8px 14px}.kv{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}.bar .t{display:none}
+@media (max-width:760px){.seg{order:4;flex:1 1 100%;margin-left:0;justify-content:space-between}.seg button{flex:1;justify-content:center;padding:8px 6px;font-size:13px}.bar{flex-wrap:wrap;gap:10px}.search{min-width:0;flex:1 1 100%;order:3;padding:8px 14px}.kv{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}.bar .t{display:none}
  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.filters::-webkit-scrollbar{display:none}
  .dr{width:100%}.gal{padding:0}.gv{border-radius:0}.gt{padding:0 12px 4px}.db{padding:16px}.db h2{font-size:24px}.dh{padding:10px 14px}
  .ga{width:38px;height:38px}.stat{padding:8px 12px}.stat b{font-size:18px}}
@@ -174,6 +186,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 <header><div class="bar">
   <svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368.504 73.7008"><path fill="#F05A5A" d="M 36.976562 7.25 L 36.976562 32.816406 L 36.683594 32.816406 C 34.785156 18.402344 22.503906 7.25 7.554688 7.25 L 7.554688 66.09375 C 22.503906 66.09375 34.785156 54.941406 36.683594 40.527344 L 36.976562 40.527344 L 36.976562 66.09375 C 53.234375 66.09375 66.402344 52.925781 66.402344 36.671875 C 66.402344 20.417969 53.234375 7.25 36.976562 7.25 "/><path fill="currentColor" d="M 293.957031 55.890625 C 287.785156 55.890625 283.042969 51.265625 283.042969 44.738281 C 283.042969 38.214844 287.785156 33.585938 293.957031 33.585938 C 300.1875 33.585938 304.929688 38.214844 304.929688 44.738281 C 304.929688 51.265625 300.125 55.890625 293.957031 55.890625 M 293.957031 66.09375 C 305.820312 66.09375 315.371094 56.78125 315.371094 44.738281 C 315.371094 32.699219 305.820312 23.382812 293.957031 23.382812 C 282.09375 23.382812 272.601562 32.699219 272.601562 44.738281 C 272.601562 56.78125 282.03125 66.09375 293.957031 66.09375 M 250.535156 23.382812 C 245.019531 23.382812 240.984375 25.578125 238.492188 29.199219 C 236.238281 25.460938 232.5 23.382812 227.519531 23.382812 C 222.359375 23.382812 218.5625 25.402344 216.308594 28.78125 L 216.308594 24.511719 L 205.867188 24.511719 L 205.867188 64.90625 L 216.308594 64.90625 L 216.308594 42.246094 C 216.308594 36.195312 219.453125 33.113281 223.898438 33.113281 C 228.289062 33.113281 230.664062 36.019531 230.664062 40.765625 L 230.664062 64.90625 L 241.101562 64.90625 L 241.101562 42.246094 C 241.101562 36.195312 244.011719 33.113281 248.636719 33.113281 C 253.027344 33.113281 255.398438 36.019531 255.398438 40.765625 L 255.398438 64.90625 L 265.839844 64.90625 L 265.839844 39.992188 C 265.839844 29.96875 259.730469 23.382812 250.535156 23.382812 M 185.875 64.96875 L 196.316406 64.96875 L 196.316406 8.078125 L 185.875 8.078125 Z M 154.792969 56.128906 C 148.386719 56.128906 143.640625 51.503906 143.640625 44.738281 C 143.640625 37.976562 148.386719 33.351562 154.792969 33.351562 C 161.257812 33.351562 166.003906 37.976562 166.003906 44.738281 C 166.003906 51.5625 161.257812 56.128906 154.792969 56.128906 M 166.003906 24.570312 L 166.003906 29.316406 C 163.097656 25.699219 158.707031 23.441406 152.835938 23.441406 C 142.097656 23.441406 133.199219 32.757812 133.199219 44.796875 C 133.199219 56.839844 142.097656 66.152344 152.835938 66.152344 C 158.707031 66.152344 163.097656 63.898438 166.003906 60.28125 L 166.003906 65.027344 L 176.445312 65.027344 L 176.445312 24.570312 Z M 106.863281 66.09375 C 118.90625 66.09375 127.386719 59.628906 127.386719 49.070312 C 127.386719 37.503906 117.835938 34.535156 108.878906 31.6875 C 100.339844 29.078125 98.144531 27.238281 98.144531 23.738281 C 98.144531 20.535156 100.871094 18.105469 105.558594 18.105469 C 111.3125 18.105469 114.394531 21.070312 116.414062 25.402344 L 125.785156 20.003906 C 121.988281 11.996094 114.871094 7.25 105.558594 7.25 C 95.890625 7.25 86.992188 13.417969 86.992188 24.035156 C 86.992188 34.773438 95.414062 38.390625 104.015625 40.941406 C 112.4375 43.375 116.234375 44.976562 116.234375 49.1875 C 116.234375 52.332031 113.863281 55.179688 107.160156 55.179688 C 100.101562 55.179688 96.183594 51.796875 94.167969 46.519531 L 84.617188 52.09375 C 87.703125 60.519531 95.296875 66.09375 106.863281 66.09375 M 360.453125 40.113281 L 360.453125 64.90625 L 350.011719 64.90625 L 350.011719 41.417969 C 350.011719 35.902344 346.691406 33.113281 342.007812 33.113281 C 336.902344 33.113281 333.109375 36.078125 333.109375 43.136719 L 333.109375 64.96875 L 322.667969 64.96875 C 322.667969 64.96875 322.667969 30.324219 322.667969 24.570312 L 333.109375 24.570312 L 333.109375 29.078125 C 335.539062 25.460938 339.75 23.441406 345.148438 23.441406 C 353.75 23.382812 360.453125 29.375 360.453125 40.113281 "/></svg>
   <div class="t" data-i="brand">Merch Lab · Suppliers</div>
+  <nav class="seg" id="seg"><button data-v="sup"></button><button data-v="ag"></button><button data-v="q"></button></nav>
   <div class="sp"></div>
   <div class="search"><span>⌕</span><input id="q" data-ip="search" placeholder="Search supplier, product, contact…"></div>
   <button class="thmode lang" id="lng" title="Language / Язык">RU</button>
@@ -194,8 +207,8 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
   <select class="sel" id="fStatus"><option value="" data-i="allStatuses">All statuses</option></select>
   <select class="sel" id="fSource"><option value="" data-i="allSources">All sources</option></select>
   <button class="chip warn" id="fAct"></button>
-  <button class="chip" id="vQ"></button>
-  <button class="chip" id="vA"></button>
+  <button class="chip" id="vQ" style="display:none"></button>
+  <button class="chip" id="vA" style="display:none"></button>
   <select class="sel" id="fSort"><option value="name" data-i="sortName">Sort: A–Z</option><option value="recent" data-i="sortRecent">Sort: recently updated</option><option value="photos" data-i="sortPhotos">Sort: with photos first</option></select>
 </div>
 <section class="dhd" id="agHead" style="display:none;max-width:var(--maxw);margin:0 auto;padding:8px var(--pad) 0"><h2 data-ih="agH">Agencies <span>we work with</span></h2><p data-i="agSub">Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.</p></section>
@@ -222,7 +235,7 @@ en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…"
  h1:'Who makes <span>what</span> for Salmon',lead:"All our suppliers in one place — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.",
  origH:'Where our <span>suppliers</span> are',origSub:"Country and province of each supplier — useful to estimate shipping to Manila. Click to filter.",countries:"Countries",provinces:"China by province",allCountries:"All countries",sCtry:"countries",locHint:"China · Zhejiang · Ningbo",
  pinH:"Team PIN",pinP:"Enter the team PIN to save changes. It is remembered in this browser.",pinBad:"Wrong PIN",cancel:"Cancel",ok:"OK",
- needAct:"Needs action",agenciesV:"Agencies",sAg:"agencies",agH:"Agencies <span>we work with</span>",agSub:"Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.",agWork:"Works in",agLegal:"Legal entity",agProd:"Production",agWorkS:"Works",agLegalS:"Legal",agProdS:"Made in",agProjects:"Projects with Salmon","Agencies":"Agencies",quotesV:"Quotes",backV:"Suppliers",quotesH:"Quotes",noQuotes:"No quotes yet",addQuote:"+ Add quote",
+ needAct:"Needs action",agenciesV:"Agencies",segSup:"Suppliers",sAg:"agencies",agH:"Agencies <span>we work with</span>",agSub:"Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.",agWork:"Works in",agLegal:"Legal entity",agProd:"Production",agWorkS:"Works",agLegalS:"Legal",agProdS:"Made in",agProjects:"Projects with Salmon","Agencies":"Agencies",quotesV:"Quotes",backV:"Suppliers",quotesH:"Quotes",noQuotes:"No quotes yet",addQuote:"+ Add quote",
  qProduct:"Product",qQty:"Qty",qPrice:"Quoted price",qTerms:"Terms",qLanded:"Landed / pc",qLead:"Lead time",qLeadH:"Production + shipping",qDate:"Quoted",qSample:"Sample",qStatus:"Status",qSupplier:"Supplier",
  days:"d",deadline:"Deliver by",deadlineHint:"if ordered today, incl. sample and Chinese New Year pause",allProducts:"All products",
  okDl:"on time",tightDl:"tight",lateDl:"late",arrive:"arrives ~",overdue:"overdue",sampleNo:"sample not approved",sampleYes:"sample OK",
@@ -248,7 +261,7 @@ ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщ
  h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики в одном месте — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
  origH:'Где наши <span>поставщики</span>',origSub:"Страна и провинция каждого поставщика — чтобы прикидывать доставку до Манилы. Нажмите, чтобы отфильтровать.",countries:"Страны",provinces:"Китай по провинциям",allCountries:"Все страны",sCtry:"стран",locHint:"China · Zhejiang · Ningbo",
  pinH:"Пин-код команды",pinP:"Введите пин-код, чтобы сохранять изменения. Браузер его запомнит.",pinBad:"Неверный пин-код",cancel:"Отмена",ok:"ОК",
- needAct:"Нужно действие",agenciesV:"Агентства",sAg:"агентств",agH:"Агентства, <span>с которыми работаем</span>",agSub:"Партнёры полного цикла: ведут проект целиком — дизайн, поиск, производство. В карточке видно, где они работают, где юрлицо и где производство.",agWork:"Работают",agLegal:"Юрлицо",agProd:"Производство",agWorkS:"Работают",agLegalS:"Юрлицо",agProdS:"Производство",agProjects:"Проекты с Salmon",quotesV:"Котировки",backV:"Поставщики",quotesH:"Котировки",noQuotes:"Котировок пока нет",addQuote:"+ Добавить котировку",
+ needAct:"Нужно действие",agenciesV:"Агентства",segSup:"Поставщики",sAg:"агентств",agH:"Агентства, <span>с которыми работаем</span>",agSub:"Партнёры полного цикла: ведут проект целиком — дизайн, поиск, производство. В карточке видно, где они работают, где юрлицо и где производство.",agWork:"Работают",agLegal:"Юрлицо",agProd:"Производство",agWorkS:"Работают",agLegalS:"Юрлицо",agProdS:"Производство",agProjects:"Проекты с Salmon",quotesV:"Котировки",backV:"Поставщики",quotesH:"Котировки",noQuotes:"Котировок пока нет",addQuote:"+ Добавить котировку",
  qProduct:"Товар",qQty:"Кол-во",qPrice:"Цена поставщика",qTerms:"Условия",qLanded:"До Манилы / шт",qLead:"Срок",qLeadH:"Произв. + доставка",qDate:"Дата",qSample:"Сэмпл",qStatus:"Статус",qSupplier:"Поставщик",
  days:"дн.",deadline:"Нужно к дате",deadlineHint:"если заказать сегодня, с учётом сэмпла и паузы на Китайский Новый год",allProducts:"Все товары",
  okDl:"успевает",tightDl:"впритык",lateDl:"не успевает",arrive:"прибытие ~",overdue:"просрочено",sampleNo:"сэмпл не одобрен",sampleYes:"сэмпл ок",
@@ -325,7 +338,13 @@ function setLang(l){LANG=l;try{localStorage.setItem("mlLang",l)}catch(e){}applyS
 let DATA=[], HEAD=[], QUOTES=[], state={cat:"",q:"",status:"",source:"",sort:"name",ctry:"",prov:"",act:false,view:"sup",qprod:"",dl:""};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const photos=r=>String(r.photos||"").split(",").map(s=>s.trim()).filter(Boolean);
+const allPh=r=>String(r.photos||"").split(",").map(s=>s.trim()).filter(Boolean);
+const photos=r=>allPh(r).filter(u=>!/#logo$/.test(u));
+const logoOf=r=>allPh(r).find(u=>/#logo$/.test(u))||"";
+// "@handle" or "Telegram @handle" -> t.me link; ignores emails
+const TG_RE=/(^|[\s(—:,;/])@([A-Za-z][A-Za-z0-9_]{3,31})\b/g;
+const tgOf=r=>{const m=[...String([r.contact,r.whatsapp,r.wechat,r.notes].join(" ")).matchAll(TG_RE)];return m.length?m[0][2]:""};
+const linkTg=txt=>esc(txt).replace(TG_RE,(m,p,h)=>`${p}<a href="https://t.me/${h}" target="_blank" rel="noopener">@${h}</a>`);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
 function url(u){u=String(u||"").trim();if(!u)return"";return /^https?:/i.test(u)?u:"https://"+u}
@@ -375,7 +394,9 @@ function render(){
   $("#fAct").textContent="⚠ "+t("needAct")+" "+nAct;$("#fAct").classList.toggle("on",state.act);$("#fAct").style.display=nAct||state.act?"":"none";
   $("#vQ").textContent=state.view==="q"?"← "+t("backV"):"💲 "+t("quotesV")+" "+QUOTES.length;$("#vQ").classList.toggle("on",state.view==="q");
   $("#vA").textContent=state.view==="ag"?"← "+t("backV"):"🤝 "+t("agenciesV")+" "+AG.length;$("#vA").classList.toggle("on",state.view==="ag");
-  const ag=state.view==="ag";["#origSec","#cats","#doneSec"].forEach(x=>$(x).style.display=ag?"none":"");
+  const ag=state.view==="ag";
+  const SG={sup:["📦",t("segSup"),S.length],ag:["🤝",t("agenciesV"),AG.length],q:["💲",t("quotesV"),QUOTES.length]};
+  $("#seg").querySelectorAll("button").forEach(b=>{const [i,l,n]=SG[b.dataset.v];b.innerHTML=`${i} ${esc(l)} <span class="n">${n}</span>`;b.classList.toggle("on",state.view===b.dataset.v)});["#origSec","#cats","#doneSec"].forEach(x=>$(x).style.display=ag?"none":"");
   $("#agHead").style.display=ag?"":"none";
   $("#grid").style.display=state.view==="q"?"none":"";$("#qview").style.display=state.view==="q"?"":"none";
   if(state.view==="q")renderQuotes();
@@ -484,7 +505,7 @@ const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim
 function agTags(r){const g=agGeo(r);return [["agWork",g.w],["agLegal",g.l],["agProd",g.p]].filter(x=>x[1].length).map(([k,a])=>`<span class="tag" title="${esc(t(k))}: ${esc(a.map(cN).join(", "))}">${t(k+"S")} ${geoF(a)}</span>`).join("")}
 function card(r,d){
   const p=photos(r);
-  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
+  return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:""}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`})()}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
 }
@@ -494,7 +515,7 @@ function open(id){
   const wa=String(r.whatsapp||"").replace(/[^\d]/g,"");
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
   ${p.length?`<div class="gal"><div class="gv" id="gv"><img id="gi" src="${esc(p[0])}" alt="">${p.length>1?`<button class="ga l" id="gp">‹</button><button class="ga r" id="gn">›</button><span class="gc" id="gcn">1 / ${p.length}</span>`:""}</div>${p.length>1?`<div class="gt" id="gt">${p.map((u,i)=>`<img loading="lazy" data-i="${i}" class="${i?"":"on"}" src="${esc(u)}" alt="">`).join("")}</div>`:""}</div>`:""}
-  <div class="db"><div class="cat">${esc(tv(r.category))}</div><h2>${esc(r.name)}</h2>
+  <div class="db"><div class="cat">${esc(tv(r.category))}</div><div class="dtt">${logoOf(r)?`<img class="dlg" src="${esc(logoOf(r))}" alt="">`:""}<h2>${esc(r.name)}</h2></div>
    <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span>${isAg(r)?"":`<span class="tag">${esc(origLabel(r))}</span>`}</div>
    ${isAg(r)?(()=>{const g=agGeo(r);return `<div class="kv"><div><small>${t("agWork")}</small><b>${esc(geoL(g.w)||"—")}</b></div><div><small>${t("agLegal")}</small><b>${esc(geoL(g.l)||"—")}</b></div><div><small>${t("agProd")}</small><b>${esc(geoL(g.p)||"—")}</b></div></div>`})():""}
    <div class="kv" ${isAg(r)?'style="display:none"':""}><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(priceL(r.price)||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
@@ -505,9 +526,9 @@ function open(id){
    ${gf(r,"next_step")||r.next_due?`<div class="sec"><h4>${t("nextStep")}${r.next_due?` · ${esc(r.next_due)}${isOver(r)?` <span class="tag over">⚠ ${t("overdue")}</span>`:""}`:""}</h4><p>${esc(gf(r,"next_step")||"")}</p></div>`:""}
    <div class="sec"><h4>${t("quotesH")}</h4>${(()=>{const L=QUOTES.filter(q=>q.supplier_id===r.id);return L.length?qTable(L,0):`<p class="ph-empty">${t("noQuotes")}</p>`})()}<p style="margin-top:8px"><button class="lk" id="addq">${t("addQuote")}</button></p></div>${gf(r,"payment")?`<div class="sec"><h4>${t("f_payment")}</h4><p>${esc(gf(r,"payment"))}</p></div>`:""}
    <div class="sec"><h4>${t("contactH")}</h4><div class="contact">
-     ${r.contact?`<span>${t("person")}</span><div>${esc(r.contact)}</div>`:""}${r.email?`<span>${t("email")}</span><div><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>`:""}
-     ${r.whatsapp?`<span>WhatsApp</span><div>${esc(r.whatsapp)}</div>`:""}${r.wechat?`<span>WeChat</span><div>${esc(r.wechat)}</div>`:""}</div></div>
-   <div class="sec"><h4>${t("links")}</h4><div class="links">${lk(url(r.website),t("website"),"🌐")}${r.catalog&&r.catalog!==r.website?lk(url(r.catalog),t("catalog"),"📘"):""}${lk(url(r.alibaba),t("alibaba"),"🛒")}${lk(url(r.miro),t("miro"),"🖼")}${wa?lk("https://wa.me/"+wa,"WhatsApp","💬"):""}${r.wechat?`<button class="lk" id="cpw">📋 ${t("copyWechat")}</button>`:""}</div></div>
+     ${r.contact?`<span>${t("person")}</span><div>${linkTg(r.contact)}</div>`:""}${r.email?`<span>${t("email")}</span><div><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>`:""}
+     ${r.whatsapp?`<span>WhatsApp</span><div>${esc(r.whatsapp)}</div>`:""}${r.wechat?`<span>WeChat</span><div>${linkTg(r.wechat)}</div>`:""}${tgOf(r)?`<span>Telegram</span><div><a href="https://t.me/${esc(tgOf(r))}" target="_blank" rel="noopener">@${esc(tgOf(r))}</a></div>`:""}</div></div>
+   <div class="sec"><h4>${t("links")}</h4><div class="links">${lk(url(r.website),t("website"),"🌐")}${r.catalog&&r.catalog!==r.website?lk(url(r.catalog),t("catalog"),"📘"):""}${lk(url(r.alibaba),t("alibaba"),"🛒")}${lk(url(r.miro),t("miro"),"🖼")}${wa?lk("https://wa.me/"+wa,"WhatsApp","💬"):""}${tgOf(r)?lk("https://t.me/"+tgOf(r),"Telegram","✈️"):""}${r.wechat?`<button class="lk" id="cpw">📋 ${t("copyWechat")}</button>`:""}</div></div>
    ${r.updated_at?`<p style="color:var(--mut);font-size:12px;margin-top:22px">${r.last_contact?t("f_last_contact")+": "+esc(r.last_contact)+" · ":""}${t("updated")} ${esc(r.updated_at)}${r.updated_by?" "+t("by")+" "+esc(r.updated_by):""}</p>`:""}
   </div>`;
   $("#ov").classList.add("on");
@@ -556,7 +577,7 @@ function edit(r){
     toast(t("uploaded"));e.target.value="";
   };
   $("#sv").onclick=async()=>{
-    const fd=new FormData($("#fm"));const rec={id:r.id};FIELDS.forEach(([k])=>{const v=fd.get(k)||"";if(ruF(k)){rec[k+"_ru"]=v;rec[k]=r[k]||""}else rec[k]=v});rec.photos=ph.join(", ");if(rec.last_contact&&rec.last_contact!==(r.last_contact||""))rec.last_contact_manual=rec.last_contact;delete rec.last_contact;
+    const fd=new FormData($("#fm"));const rec={id:r.id};FIELDS.forEach(([k])=>{const v=fd.get(k)||"";if(ruF(k)){rec[k+"_ru"]=v;rec[k]=r[k]||""}else rec[k]=v});rec.photos=[...ph,logoOf(r)].filter(Boolean).join(", ");if(rec.last_contact&&rec.last_contact!==(r.last_contact||""))rec.last_contact_manual=rec.last_contact;delete rec.last_contact;
     const user=fd.get("__user")||"";store.set("mlUser",user);rec.updated_by=user;
     if(!rec.name.trim())return toast(t("needName"));
     $("#sv").disabled=true;$("#sv").textContent=t("saving");
@@ -576,6 +597,8 @@ $("#fSort").onchange=e=>{state.sort=e.target.value;render()};
 $("#fAct").onclick=()=>{state.act=!state.act;render()};
 $("#vQ").onclick=()=>{state.view=state.view==="q"?"sup":"q";render()};
 $("#vA").onclick=()=>{state.view=state.view==="ag"?"sup":"ag";render()};
+$("#seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;state.view=v;render();
+  const tg=v==="ag"?"#agHead":v==="q"?"#qview":"#doneSec";const el=$(tg);if(el&&v!=="sup")window.scrollTo({top:el.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"})});
 $("#add").onclick=()=>edit(null);
 $("#lng").onclick=()=>setLang(LANG==="ru"?"en":"ru");
 applyStatic();
