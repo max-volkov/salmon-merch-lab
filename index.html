@@ -511,6 +511,7 @@ function renderQuotes(){
    (L.length?Object.keys(groups).sort().map(p=>`<div class="grp"><h3>${esc(p)}</h3>${qTable(groups[p].sort(byL),1)}</div>`).join(""):`<div class="empty">${t("noQuotes")}</div>`);
   $("#qProd").onchange=e=>{state.qprod=e.target.value;render()};$("#qDl").onchange=e=>{state.dl=e.target.value;render()};
   bindQ($("#qview"));
+  if(state.ticket&&!window.__tkS){window.__tkS=1;setTimeout(()=>{const y=$("#qview").getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:"smooth"})},300)}
   if(state.ticket){$("#tCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(tkUrl(state.ticket));toast(t("copied"))};$("#tClr").onclick=()=>{state.ticket="";history.replaceState(null,"",location.pathname);render()}}
 }
 const QF=[["product",1],["ticket"],["qty"],["unit_price"],["currency",0,"sel",["USD","CNY","PHP"]],["incoterm",0,"sel",["DDP","DAP","CIF","FOB","EXW"]],["ship_mode",0,"sel",["Air","Express","Sea"]],
@@ -565,7 +566,7 @@ function card(r,d){
   const p=photos(r);
   return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${(()=>{const lg=logoOf(r);return p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">${lg?`<span class="lg"><img loading="lazy" src="${esc(lg)}" alt=""></span>`:monoHtml(r,"lg")}`:lg?`<img class="lgm" loading="lazy" src="${esc(lg)}" alt="">`:`<div class="ph0 mono" style="background:${monoC(r)};color:#fff">${esc(monoTxt(r))}</div>`})()}${(()=>{const G=groups(r).filter(g=>g.name);return G.length>1?`<span class="cnt">${G.length} ${t("itemsN")} · ${p.length} ${t("photos")}</span>`:p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""})()}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
-  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${vdTag(r)}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">${gl("MOQ","gMOQ")} ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
+  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">${gl("MOQ","gMOQ")} ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
 }
 function lk(href,label,ico){return href?`<a class="lk" href="${esc(href)}" target="_blank" rel="noopener">${ico} ${esc(label)}</a>`:""}
 function open(id){
