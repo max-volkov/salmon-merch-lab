@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .orig .dhd p{margin:0;color:var(--mut);font-size:14px}
 .orig .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.orig .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:6px 0}
 .orig .chip .pc{color:var(--mut);font-weight:500;margin-left:6px;font-size:12px}
-.orig .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:4px 0 14px}.orig .bar i{display:block;height:100%}
+.orig .obar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:flex;margin:4px 0 14px;max-width:100%}.orig .obar i{display:block;height:100%;flex:none}
 .done .dhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .done h2{margin:0;font-size:clamp(20px,1.6vw,28px);font-weight:800;letter-spacing:-.01em}
 .done h2 span{color:var(--coral)}
@@ -307,7 +307,7 @@ function renderOrig(){
   const C=Object.entries(cc).sort((a,b)=>(a[0]==="TBC")-(b[0]==="TBC")||b[1]-a[1]);
   const P=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
   const pct=n=>Math.round(n*100/N)+"%";
-  const bar=`<div class="bar">${C.map(([c,n],i)=>`<i title="${esc(cN(c))} ${n}" style="width:${n*100/N}%;background:${OCOL[i%OCOL.length]}"></i>`).join("")}</div>`;
+  const bar=`<div class="obar">${C.map(([c,n],i)=>`<i title="${esc(cN(c))} ${n}" style="width:${n*100/N}%;background:${OCOL[i%OCOL.length]}"></i>`).join("")}</div>`;
   $("#orig").innerHTML=`<div class="lbl">${t("countries")}</div>${bar}<div class="row">`+
     `<button class="chip ${!state.ctry?"on":""}" data-k="">${t("allCountries")}<span class="n">${DATA.length}</span></button>`+
     C.map(([c,n])=>`<button class="chip ${state.ctry===c&&!state.prov?"on":""}" data-k="${esc(c)}">${FLAG[c]||"🌐"} ${esc(cN(c))}<span class="n">${n}</span><span class="pc">${pct(n)}</span></button>`).join("")+`</div>`+
