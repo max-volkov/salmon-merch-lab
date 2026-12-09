@@ -478,8 +478,8 @@ const supOf=q=>DATA.find(r=>r.id===q.supplier_id);
 function qRow(q,withSup){const dl=state.dl,c=dlClass(q,dl),a=arrival(q);const s=supOf(q);
   return `<tr class="qr" data-q="${esc(q.id)}">${withSup?`<td><b>${esc(q.supplier||(s&&s.name)||"")}</b>${s?`<span class="sub">${esc(origLabel(s,1))}</span>`:""}</td>`:""}
   <td>${esc(q.product)}${q.qty?`<span class="sub">${esc(q.qty)} pcs</span>`:""}</td>
-  <td class="num">${fmt(n_(q.unit_price),q.currency||"USD")}${n_(q.unit_price)!=null&&q.currency!=="PHP"&&(q.currency!=="CNY")?` <span class="php">· ${fmt(Math.round(n_(q.unit_price)*(n_(q.fx_usd_php)||64.04)*100)/100,"PHP")}</span>`:""}<span class="sub">${esc([q.incoterm,tv(q.ship_mode)].filter(Boolean).join(" · "))}</span></td>
-  <td class="num"><span class="big">${fmt(n_(q.landed_php),"PHP")}</span><span class="sub">${fmt(n_(q.landed_usd),"USD")}</span></td>
+  <td class="num">${fmt(n_(q.unit_price),q.currency||"USD")}${n_(q.unit_price)!=null&&q.currency!=="PHP"&&(q.currency!=="CNY")?` <span class="php">(${fmt(Math.round(n_(q.unit_price)*(n_(q.fx_usd_php)||64.04)*100)/100,"PHP")})</span>`:""}<span class="sub">${esc([q.incoterm,tv(q.ship_mode)].filter(Boolean).join(" · "))}</span></td>
+  <td class="num"><span class="big">${fmt(n_(q.landed_usd),"USD")}</span>${n_(q.landed_php)!=null?`<span class="sub">(${fmt(n_(q.landed_php),"PHP")})</span>`:""}</td>
   <td class="num">${n_(q.prod_days)!=null||n_(q.ship_days)!=null?`${n_(q.prod_days)??"—"} + ${n_(q.ship_days)??"—"} ${t("days")}`:"—"}${a?`<span class="sub">${c?`<i class="dl ${c}"></i>`:""}${t("arrive")} ${esc(a.slice(5))}</span>`:""}</td>
   <td><div class="qcell">${q.sample_ok==="yes"?`<span class="tag">✓ ${t("sampleYes")}</span>`:`<span class="tag smp">${t("sampleNo")}</span>`}<span class="sub" style="margin:0">${esc(tv(q.status||""))}${q.quote_date?" · "+esc(q.quote_date):""}</span></div></td></tr>`}
 function qTable(L,withSup){return `<table class="qt"><thead><tr>${withSup?`<th>${t("qSupplier")}</th>`:""}<th>${t("qProduct")}</th><th class="num">${t("qPrice")}</th><th class="num">${t("qLanded")}</th><th class="num">${t("qLeadH")}</th><th>${t("qSample")}</th></tr></thead><tbody>${L.map(q=>qRow(q,withSup)).join("")}</tbody></table>`}
@@ -529,7 +529,7 @@ function editQuote(q,sup){
   $("#ov").classList.add("on");
 }
 const priceL=p=>{p=String(p||"").trim();if(!p)return"";if(/₱|php|peso|cny|rmb|¥|eur|€/i.test(p))return p;const nums=(p.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",",".")));if(!nums.length||nums.length>2)return p;
-  const fx=n_(lastFx().r)||64.04;const ph=nums.map(n=>{const v=n*fx;return v<100?Math.round(v*10)/10:Math.round(v)}).join("–");return p+" · ₱"+ph};
+  const fx=n_(lastFx().r)||64.04;const ph=nums.map(n=>{const v=n*fx;return v<100?Math.round(v*10)/10:Math.round(v)}).join("–");return p+" (₱"+ph+")"};
 const DONE_ST=["Sample","Ordered","Worked with"];
 const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim();
 function agTags(r){const g=agGeo(r);return [["agWork",g.w],["agLegal",g.l],["agProd",g.p]].filter(x=>x[1].length).map(([k,a])=>`<span class="tag" title="${esc(t(k))}: ${esc(a.map(cN).join(", "))}">${t(k+"S")} ${geoF(a)}</span>`).join("")}
