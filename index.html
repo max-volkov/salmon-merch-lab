@@ -219,7 +219,10 @@ const VAL_RU={
  "Rider / Moto Gear":"Экипировка для райдеров","Keychains & Small Promo":"Брелоки и мелкое промо","Other":"Другое",
  "Contact":"Контакт","Quoted":"Есть цена","Sample":"Сэмпл","Ordered":"Заказано","Worked with":"Работали","No reply":"Нет ответа",
  "Manual":"Вручную","Direct":"Напрямую"};
-const SRC_LBL={"Hong Kong Fair 2026":"Hong Kong Gifts & Premium Fair 2026"};
+const SRC_LBL={"Hong Kong Fair 2026":"Hong Kong Gifts & Premium Fair 2026","Canton Fair 2026":"Canton Fair · April 2026"};
+function srcL(r){const s=r.source||"";const m=String(r.date_met||"").match(/^(\d{4})-(\d{2})/);
+  if(/^Canton Fair/i.test(s)&&m){const mo=+m[2];const ses=mo>=3&&mo<=6?"April":(mo>=9&&mo<=12?"October":"");if(ses)return "Canton Fair · "+ses+" "+m[1]}
+  return tv(s)}
 let LANG=(()=>{try{return localStorage.getItem("mlLang")}catch(e){return null}})()||((navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en");
 const t=k=>(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;
 const TRF=["products","tags","payment","next_step","notes","worked_on","description"];
@@ -277,7 +280,7 @@ function filtered(){
   const q=state.q.toLowerCase();
   let L=DATA.filter(r=>(!state.cat||r.category===state.cat)&&(!state.status||r.status===state.status)&&(!state.source||r.source===state.source)
     &&(!state.ctry||orig(r).c===state.ctry)&&(!state.prov||orig(r).p===state.prov)
-    &&(!q||[r.name,r.products,gf(r,"products"),r.tags,gf(r,"tags"),r.contact,r.category,tv(r.category),r.notes,gf(r,"notes"),r.location,origLabel(r),tv(r.source)].join(" ").toLowerCase().includes(q)));
+    &&(!q||[r.name,r.products,gf(r,"products"),r.tags,gf(r,"tags"),r.contact,r.category,tv(r.category),r.notes,gf(r,"notes"),r.location,origLabel(r),srcL(r)].join(" ").toLowerCase().includes(q)));
   if(state.sort==="name")L.sort((a,b)=>a.name.localeCompare(b.name));
   if(state.sort==="recent")L.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
   if(state.sort==="photos")L.sort((a,b)=>photos(b).length-photos(a).length);
@@ -323,7 +326,7 @@ function card(r,d){
   const p=photos(r);
   return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
-  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(r.price)}</span>`:""}<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(tv(r.source))}</span></div></div></article>`;
+  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(r.price)}</span>`:""}<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span></div></div></article>`;
 }
 function lk(href,label,ico){return href?`<a class="lk" href="${esc(href)}" target="_blank" rel="noopener">${ico} ${esc(label)}</a>`:""}
 function open(id){
@@ -332,7 +335,7 @@ function open(id){
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
   ${p.length?`<div class="gal"><div class="gv" id="gv"><img id="gi" src="${esc(p[0])}" alt="">${p.length>1?`<button class="ga l" id="gp">‹</button><button class="ga r" id="gn">›</button><span class="gc" id="gcn">1 / ${p.length}</span>`:""}</div>${p.length>1?`<div class="gt" id="gt">${p.map((u,i)=>`<img loading="lazy" data-i="${i}" class="${i?"":"on"}" src="${esc(u)}" alt="">`).join("")}</div>`:""}</div>`:""}
   <div class="db"><div class="cat">${esc(tv(r.category))}</div><h2>${esc(r.name)}</h2>
-   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(tv(r.source))}${r.date_met?" · "+esc(r.date_met):""}</span><span class="tag">${esc(origLabel(r))}</span></div>
+   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span><span class="tag">${esc(origLabel(r))}</span></div>
    <div class="kv"><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(r.price||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
    <div class="sec"><h4>${t("products")}</h4><p>${esc(gf(r,"products")||"—")}</p></div>
    <div class="sec"><h4>${t("description")}</h4><p>${gf(r,"description")?esc(gf(r,"description")):`<span class="ph-empty">${t("noDesc")}</span>`}</p></div>
