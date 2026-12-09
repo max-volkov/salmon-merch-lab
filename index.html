@@ -195,8 +195,10 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
   <select class="sel" id="fSource"><option value="" data-i="allSources">All sources</option></select>
   <button class="chip warn" id="fAct"></button>
   <button class="chip" id="vQ"></button>
+  <button class="chip" id="vA"></button>
   <select class="sel" id="fSort"><option value="name" data-i="sortName">Sort: A–Z</option><option value="recent" data-i="sortRecent">Sort: recently updated</option><option value="photos" data-i="sortPhotos">Sort: with photos first</option></select>
 </div>
+<section class="dhd" id="agHead" style="display:none;max-width:var(--maxw);margin:0 auto;padding:8px var(--pad) 0"><h2 data-ih="agH">Agencies <span>we work with</span></h2><p data-i="agSub">Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.</p></section>
 <main class="grid" id="grid"><div class="loading" data-i="loading">Loading suppliers…</div></main>
 <section class="qview" id="qview" style="display:none"></section>
 <div class="pinbox" id="pinbox"><div class="pc"><h3 data-i="pinH">Team PIN</h3><p data-i="pinP">Enter the team PIN to save changes. It is remembered in this browser.</p><input id="pinIn" inputmode="numeric" autocomplete="off"><div class="row"><button class="btn ghost" id="pinNo" data-i="cancel">Cancel</button><button class="btn coral" id="pinOk" data-i="ok">OK</button></div></div></div>
@@ -220,7 +222,7 @@ en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…"
  h1:'Who makes <span>what</span> for Salmon',lead:"All our suppliers in one place — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.",
  origH:'Where our <span>suppliers</span> are',origSub:"Country and province of each supplier — useful to estimate shipping to Manila. Click to filter.",countries:"Countries",provinces:"China by province",allCountries:"All countries",sCtry:"countries",locHint:"China · Zhejiang · Ningbo",
  pinH:"Team PIN",pinP:"Enter the team PIN to save changes. It is remembered in this browser.",pinBad:"Wrong PIN",cancel:"Cancel",ok:"OK",
- needAct:"Needs action",quotesV:"Quotes",backV:"Suppliers",quotesH:"Quotes",noQuotes:"No quotes yet",addQuote:"+ Add quote",
+ needAct:"Needs action",agenciesV:"Agencies",sAg:"agencies",agH:"Agencies <span>we work with</span>",agSub:"Full-service partners who run projects end-to-end — design, sourcing and production. Each card shows where they work, where the legal entity is and where they produce.",agWork:"Works in",agLegal:"Legal entity",agProd:"Production",agWorkS:"Works",agLegalS:"Legal",agProdS:"Made in",agProjects:"Projects with Salmon","Agencies":"Agencies",quotesV:"Quotes",backV:"Suppliers",quotesH:"Quotes",noQuotes:"No quotes yet",addQuote:"+ Add quote",
  qProduct:"Product",qQty:"Qty",qPrice:"Quoted price",qTerms:"Terms",qLanded:"Landed / pc",qLead:"Lead time",qLeadH:"Production + shipping",qDate:"Quoted",qSample:"Sample",qStatus:"Status",qSupplier:"Supplier",
  days:"d",deadline:"Deliver by",deadlineHint:"if ordered today, incl. sample and Chinese New Year pause",allProducts:"All products",
  okDl:"on time",tightDl:"tight",lateDl:"late",arrive:"arrives ~",overdue:"overdue",sampleNo:"sample not approved",sampleYes:"sample OK",
@@ -246,7 +248,7 @@ ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщ
  h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики в одном месте — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
  origH:'Где наши <span>поставщики</span>',origSub:"Страна и провинция каждого поставщика — чтобы прикидывать доставку до Манилы. Нажмите, чтобы отфильтровать.",countries:"Страны",provinces:"Китай по провинциям",allCountries:"Все страны",sCtry:"стран",locHint:"China · Zhejiang · Ningbo",
  pinH:"Пин-код команды",pinP:"Введите пин-код, чтобы сохранять изменения. Браузер его запомнит.",pinBad:"Неверный пин-код",cancel:"Отмена",ok:"ОК",
- needAct:"Нужно действие",quotesV:"Котировки",backV:"Поставщики",quotesH:"Котировки",noQuotes:"Котировок пока нет",addQuote:"+ Добавить котировку",
+ needAct:"Нужно действие",agenciesV:"Агентства",sAg:"агентств",agH:"Агентства, <span>с которыми работаем</span>",agSub:"Партнёры полного цикла: ведут проект целиком — дизайн, поиск, производство. В карточке видно, где они работают, где юрлицо и где производство.",agWork:"Работают",agLegal:"Юрлицо",agProd:"Производство",agWorkS:"Работают",agLegalS:"Юрлицо",agProdS:"Производство",agProjects:"Проекты с Salmon",quotesV:"Котировки",backV:"Поставщики",quotesH:"Котировки",noQuotes:"Котировок пока нет",addQuote:"+ Добавить котировку",
  qProduct:"Товар",qQty:"Кол-во",qPrice:"Цена поставщика",qTerms:"Условия",qLanded:"До Манилы / шт",qLead:"Срок",qLeadH:"Произв. + доставка",qDate:"Дата",qSample:"Сэмпл",qStatus:"Статус",qSupplier:"Поставщик",
  days:"дн.",deadline:"Нужно к дате",deadlineHint:"если заказать сегодня, с учётом сэмпла и паузы на Китайский Новый год",allProducts:"Все товары",
  okDl:"успевает",tightDl:"впритык",lateDl:"не успевает",arrive:"прибытие ~",overdue:"просрочено",sampleNo:"сэмпл не одобрен",sampleYes:"сэмпл ок",
@@ -275,7 +277,7 @@ const VAL_RU={
  "Drinkware":"Бутылки и кружки","Electronics & Smart Home":"Электроника и умный дом","Umbrellas & Rainwear":"Зонты и дождевики","Apparel":"Одежда",
  "Rider / Moto Gear":"Экипировка для райдеров","Keychains & Small Promo":"Брелоки и мелкое промо","Other":"Другое",
  "Contact":"Контакт","Quoted":"Есть цена","Sample":"Сэмпл","Ordered":"Заказано","Worked with":"Работали","No reply":"Нет ответа",
- "Manual":"Вручную","Direct":"Напрямую","Active":"Актуальна","Chosen":"Выбрана","Delivered":"Доставлено","Lost":"Не выбрали","Air":"Авиа","Sea":"Море","Express":"Экспресс"};
+ "Manual":"Вручную","Direct":"Напрямую","Agencies":"Агентства","Active":"Актуальна","Chosen":"Выбрана","Delivered":"Доставлено","Lost":"Не выбрали","Air":"Авиа","Sea":"Море","Express":"Экспресс"};
 const SRC_LBL={"Hong Kong Fair 2026":"Hong Kong Gifts & Premium Fair 2026","Canton Fair 2026":"Canton Fair · April 2026"};
 function srcL(r){const s=r.source||"";const m=String(r.date_met||"").match(/^(\d{4})-(\d{2})/);
   if(/^Canton Fair/i.test(s)&&m){const mo=+m[2];const ses=mo>=3&&mo<=6?"April":(mo>=9&&mo<=12?"October":"");if(ses)return "Canton Fair · "+ses+" "+m[1]}
@@ -286,8 +288,8 @@ const TRF=["products","tags","payment","next_step","notes","worked_on","descript
 let RU_SEED={};
 const gf=(r,k)=>{if(!TRF.includes(k))return r[k]||"";const ru=r[k+"_ru"]||(RU_SEED[r.id]||{})[k]||"";return LANG==="ru"?(ru||r[k]||""):(r[k]||ru)};
 const tv=v=>SRC_LBL[v]||(LANG==="ru"&&VAL_RU[v]?VAL_RU[v]:v);
-const CTRY_RU={"China":"Китай","Hong Kong":"Гонконг","India":"Индия","Vietnam":"Вьетнам","Australia":"Австралия","Taiwan":"Тайвань","Thailand":"Таиланд","Indonesia":"Индонезия","Philippines":"Филиппины","TBC":"Уточняется"};
-const FLAG={"China":"🇨🇳","Hong Kong":"🇭🇰","India":"🇮🇳","Vietnam":"🇻🇳","Australia":"🇦🇺","Taiwan":"🇹🇼","Thailand":"🇹🇭","Indonesia":"🇮🇩","Philippines":"🇵🇭","TBC":"❔"};
+const CTRY_RU={"China":"Китай","Hong Kong":"Гонконг","India":"Индия","Vietnam":"Вьетнам","Australia":"Австралия","Taiwan":"Тайвань","Thailand":"Таиланд","Indonesia":"Индонезия","Philippines":"Филиппины","Russia":"Россия","UAE":"ОАЭ","TBC":"Уточняется"};
+const FLAG={"China":"🇨🇳","Hong Kong":"🇭🇰","India":"🇮🇳","Vietnam":"🇻🇳","Australia":"🇦🇺","Taiwan":"🇹🇼","Thailand":"🇹🇭","Indonesia":"🇮🇩","Philippines":"🇵🇭","Russia":"🇷🇺","UAE":"🇦🇪","TBC":"❔"};
 const PROV_RU={Anhui:"Аньхой",Beijing:"Пекин",Chongqing:"Чунцин",Fujian:"Фуцзянь",Gansu:"Ганьсу",Guangdong:"Гуандун",Guangxi:"Гуанси",Guizhou:"Гуйчжоу",Hainan:"Хайнань",Hebei:"Хэбэй",Heilongjiang:"Хэйлунцзян",Henan:"Хэнань",Hubei:"Хубэй",Hunan:"Хунань",Jiangsu:"Цзянсу",Jiangxi:"Цзянси",Jilin:"Цзилинь",Liaoning:"Ляонин","Inner Mongolia":"Внутренняя Монголия",Ningxia:"Нинся",Qinghai:"Цинхай",Shaanxi:"Шэньси",Shandong:"Шаньдун",Shanxi:"Шаньси",Shanghai:"Шанхай",Sichuan:"Сычуань",Tianjin:"Тяньцзинь",Tibet:"Тибет",Xinjiang:"Синьцзян",Yunnan:"Юньнань",Zhejiang:"Чжэцзян"};
 const CITY_RU={Suzhou:"Сучжоу",Wenzhou:"Вэньчжоу",Weihai:"Вэйхай",Ningbo:"Нинбо",Xiamen:"Сямэнь",Xiangyang:"Сянъян",Hefei:"Хэфэй",Nanjing:"Нанкин",Jinhua:"Цзиньхуа",Yiwu:"Иу",Dongguan:"Дунгуань",Kunshan:"Куньшань",Yangzhou:"Янчжоу",Shijiazhuang:"Шицзячжуан",Ganzhou:"Ганьчжоу",Changzhou:"Чанчжоу",Guangzhou:"Гуанчжоу",Quanzhou:"Цюаньчжоу",Fuzhou:"Фучжоу",Shaoxing:"Шаосин",Yongkang:"Юнкан",Zhengzhou:"Чжэнчжоу","Xi'an":"Сиань",Xuzhou:"Сюйчжоу",Zhangjiagang:"Чжанцзяган",Hangzhou:"Ханчжоу",Shenzhen:"Шэньчжэнь",Sydney:"Сидней",Dandong:"Даньдун",Qingdao:"Циндао",Foshan:"Фошань",Zhongshan:"Чжуншань",Taizhou:"Тайчжоу",Huzhou:"Хучжоу"};
 const PROVS=Object.keys(PROV_RU);
@@ -298,6 +300,13 @@ function orig(r){const L=String(r.location||"").trim();const p=L.split(/\s*·\s*
   const ct=Object.keys(FLAG).find(x=>new RegExp(x,"i").test(L));if(ct)return{c:ct,p:"",city:""};
   return{c:"TBC",p:"",city:L}}
 const cN=c=>LANG==="ru"?(CTRY_RU[c]||c):(c==="TBC"?"To be confirmed":c);
+const isAg=r=>r.category==="Agencies";
+const SUPS=()=>DATA.filter(r=>!isAg(r));
+// agency geography is stored in location as "Works: Russia, UAE, China | Legal: UAE | Production: China"
+function agGeo(r){const o={w:[],l:[],p:[]};String(r.location||"").split("|").forEach(part=>{const m=part.match(/^\s*(works|legal|production)\s*:\s*(.*)$/i);if(!m)return;
+  const k={works:"w",legal:"l",production:"p"}[m[1].toLowerCase()];o[k]=m[2].split(",").map(x=>x.trim()).filter(Boolean)});return o}
+const geoL=a=>a.map(c=>(FLAG[c]||"🌐")+" "+cN(c)).join(", ");
+const geoF=a=>a.map(c=>FLAG[c]||"🌐").join(" ");
 const pN=p=>LANG==="ru"?(PROV_RU[p]||p):p;
 const ciN=c=>LANG==="ru"?(CITY_RU[c]||c):c;
 function origLabel(r,short){const o=orig(r);const f=FLAG[o.c]||"🌐";
@@ -344,7 +353,7 @@ function askPin(){return new Promise((res,rej)=>{const b=$("#pinbox");b.classLis
 
 function filtered(){
   const q=state.q.toLowerCase();
-  let L=DATA.filter(r=>(!state.cat||r.category===state.cat)&&(!state.status||r.status===state.status)&&(!state.source||r.source===state.source)
+  let L=DATA.filter(r=>(state.view==="ag"?isAg(r):!isAg(r))&&(state.view==="ag"||!state.cat||r.category===state.cat)&&(!state.status||r.status===state.status)&&(!state.source||r.source===state.source)
     &&(!state.ctry||orig(r).c===state.ctry)&&(!state.prov||orig(r).p===state.prov)&&(!state.act||isOver(r))
     &&(!q||[r.name,r.products,gf(r,"products"),r.tags,gf(r,"tags"),r.contact,r.category,tv(r.category),r.notes,gf(r,"notes"),r.location,origLabel(r),srcL(r)].join(" ").toLowerCase().includes(q)));
   if(state.sort==="name")L.sort((a,b)=>a.name.localeCompare(b.name));
@@ -353,8 +362,9 @@ function filtered(){
   return L;
 }
 function render(){
-  const cats={};DATA.forEach(r=>{const c=r.category||"Other";cats[c]=(cats[c]||0)+1});
-  $("#cats").innerHTML=[`<button class="chip ${!state.cat?"on":""}" data-c="">${t("all")}<span class="n">${DATA.length}</span></button>`]
+  const S=SUPS(),AG=DATA.filter(isAg);
+  const cats={};S.forEach(r=>{const c=r.category||"Other";cats[c]=(cats[c]||0)+1});
+  $("#cats").innerHTML=[`<button class="chip ${!state.cat?"on":""}" data-c="">${t("all")}<span class="n">${S.length}</span></button>`]
     .concat(Object.keys(cats).sort().map(c=>`<button class="chip ${state.cat===c?"on":""}" data-c="${esc(c)}">${esc(tv(c))}<span class="n">${cats[c]}</span></button>`)).join("");
   $("#cats").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{state.cat=b.dataset.c;render()});
   const ss=[...new Set(DATA.map(r=>r.status).filter(Boolean))], so=[...new Set(DATA.map(r=>r.source).filter(Boolean))];
@@ -364,11 +374,14 @@ function render(){
   const nAct=DATA.filter(isOver).length;
   $("#fAct").textContent="⚠ "+t("needAct")+" "+nAct;$("#fAct").classList.toggle("on",state.act);$("#fAct").style.display=nAct||state.act?"":"none";
   $("#vQ").textContent=state.view==="q"?"← "+t("backV"):"💲 "+t("quotesV")+" "+QUOTES.length;$("#vQ").classList.toggle("on",state.view==="q");
+  $("#vA").textContent=state.view==="ag"?"← "+t("backV"):"🤝 "+t("agenciesV")+" "+AG.length;$("#vA").classList.toggle("on",state.view==="ag");
+  const ag=state.view==="ag";["#origSec","#cats","#doneSec"].forEach(x=>$(x).style.display=ag?"none":"");
+  $("#agHead").style.display=ag?"":"none";
   $("#grid").style.display=state.view==="q"?"none":"";$("#qview").style.display=state.view==="q"?"":"none";
   if(state.view==="q")renderQuotes();
-  const nq=DATA.filter(r=>["Quoted","Sample","Ordered","Worked with"].includes(r.status)).length;
-  $("#stats").innerHTML=`<div class="stat"><b>${DATA.length}</b>${t("sSup")}</div><div class="stat"><b>${Object.keys(cats).length}</b>${t("sCat")}</div><div class="stat"><b>${new Set(DATA.map(r=>orig(r).c).filter(c=>c!=="TBC")).size}</b>${t("sCtry")}</div><div class="stat"><b>${nq}</b>${t("sQuoted")}</div><div class="stat"><b>${DATA.filter(r=>photos(r).length).length}</b>${t("sPh")}</div>`;
-  const D=DATA.filter(isDone).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+  const nq=SUPS().filter(r=>["Quoted","Sample","Ordered","Worked with"].includes(r.status)).length;
+  $("#stats").innerHTML=`<div class="stat"><b>${S.length}</b>${t("sSup")}</div><div class="stat"><b>${AG.length}</b>${t("sAg")}</div><div class="stat"><b>${Object.keys(cats).length}</b>${t("sCat")}</div><div class="stat"><b>${new Set(S.map(r=>orig(r).c).filter(c=>c!=="TBC")).size}</b>${t("sCtry")}</div><div class="stat"><b>${nq}</b>${t("sQuoted")}</div><div class="stat"><b>${S.filter(r=>photos(r).length).length}</b>${t("sPh")}</div>`;
+  const D=SUPS().filter(isDone).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
   $("#doneSec").classList.toggle("hide",!D.length);
   $("#done").innerHTML=D.map(r=>card(r,1)).join("");
   $("#done").querySelectorAll(".card").forEach(c=>c.onclick=()=>open(c.dataset.id));
@@ -383,13 +396,13 @@ function shipFacts(){
   return `<div class="ship">🚚 ${t("shipFact")}: `+Object.entries(g).map(([k,a])=>{const d=Math.round(a.reduce((s,x)=>s+x.d,0)/a.length);const cs=a.filter(x=>x.c!=null);const c=cs.length?" · $"+Math.round(cs.reduce((s,x)=>s+x.c,0)/cs.length):"";return `${esc(k)} ~${d} ${t("days")}${c} (${a.length})`}).join(" · ")+`</div>`}
 const OCOL=["#F05A5A","#BEF5F1","#7A6BA8","#F3C3A8","#6BC8C6","#FFC845","#9A97A0"];
 function renderOrig(){
-  const N=DATA.length||1,cc={},pc={};DATA.forEach(r=>{const o=orig(r);cc[o.c]=(cc[o.c]||0)+1;if(o.c==="China")pc[o.p||"?"]=(pc[o.p||"?"]||0)+1});
+  const SS=SUPS(),N=SS.length||1,cc={},pc={};SS.forEach(r=>{const o=orig(r);cc[o.c]=(cc[o.c]||0)+1;if(o.c==="China")pc[o.p||"?"]=(pc[o.p||"?"]||0)+1});
   const C=Object.entries(cc).sort((a,b)=>(a[0]==="TBC")-(b[0]==="TBC")||b[1]-a[1]);
   const P=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
   const pct=n=>Math.round(n*100/N)+"%";
   const bar=`<div class="obar">${C.map(([c,n],i)=>`<i title="${esc(cN(c))} ${n}" style="width:${n*100/N}%;background:${OCOL[i%OCOL.length]}"></i>`).join("")}</div>`;
   $("#orig").innerHTML=`<div class="lbl">${t("countries")}</div>${bar}<div class="row">`+
-    `<button class="chip ${!state.ctry?"on":""}" data-k="">${t("allCountries")}<span class="n">${DATA.length}</span></button>`+
+    `<button class="chip ${!state.ctry?"on":""}" data-k="">${t("allCountries")}<span class="n">${SS.length}</span></button>`+
     C.map(([c,n])=>`<button class="chip ${state.ctry===c&&!state.prov?"on":""}" data-k="${esc(c)}">${FLAG[c]||"🌐"} ${esc(cN(c))}<span class="n">${n}</span><span class="pc">${pct(n)}</span></button>`).join("")+`</div>`+
     `<div class="lbl">${t("provinces")}</div><div class="row">`+
     P.map(([p,n])=>`<button class="chip ${state.prov===p?"on":""}" data-p="${esc(p)}">${p==="?"?"—":esc(pN(p))}<span class="n">${n}</span></button>`).join("")+`</div>`+shipFacts();
@@ -468,11 +481,12 @@ const priceL=p=>{p=String(p||"").trim();if(!p)return"";if(/₱|php|peso|cny|rmb|
   const fx=n_(lastFx().r)||64.04;const ph=nums.map(n=>{const v=n*fx;return v<100?Math.round(v*10)/10:Math.round(v)}).join("–");return p+" · ₱"+ph};
 const DONE_ST=["Sample","Ordered","Worked with"];
 const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim();
+function agTags(r){const g=agGeo(r);return [["agWork",g.w],["agLegal",g.l],["agProd",g.p]].filter(x=>x[1].length).map(([k,a])=>`<span class="tag" title="${esc(t(k))}: ${esc(a.map(cN).join(", "))}">${t(k+"S")} ${geoF(a)}</span>`).join("")}
 function card(r,d){
   const p=photos(r);
   return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
-  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span></div></div></article>`;
+  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${isOver(r)?`<span class="tag over">⚠ ${t("overdue")}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(priceL(r.price))}</span>`:""}${isAg(r)?agTags(r):`<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(srcL(r))}</span>`}</div></div></article>`;
 }
 function lk(href,label,ico){return href?`<a class="lk" href="${esc(href)}" target="_blank" rel="noopener">${ico} ${esc(label)}</a>`:""}
 function open(id){
@@ -481,11 +495,12 @@ function open(id){
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
   ${p.length?`<div class="gal"><div class="gv" id="gv"><img id="gi" src="${esc(p[0])}" alt="">${p.length>1?`<button class="ga l" id="gp">‹</button><button class="ga r" id="gn">›</button><span class="gc" id="gcn">1 / ${p.length}</span>`:""}</div>${p.length>1?`<div class="gt" id="gt">${p.map((u,i)=>`<img loading="lazy" data-i="${i}" class="${i?"":"on"}" src="${esc(u)}" alt="">`).join("")}</div>`:""}</div>`:""}
   <div class="db"><div class="cat">${esc(tv(r.category))}</div><h2>${esc(r.name)}</h2>
-   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span><span class="tag">${esc(origLabel(r))}</span></div>
-   <div class="kv"><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(priceL(r.price)||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
+   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(srcL(r))}${r.date_met?" · "+esc(r.date_met):""}</span>${isAg(r)?"":`<span class="tag">${esc(origLabel(r))}</span>`}</div>
+   ${isAg(r)?(()=>{const g=agGeo(r);return `<div class="kv"><div><small>${t("agWork")}</small><b>${esc(geoL(g.w)||"—")}</b></div><div><small>${t("agLegal")}</small><b>${esc(geoL(g.l)||"—")}</b></div><div><small>${t("agProd")}</small><b>${esc(geoL(g.p)||"—")}</b></div></div>`})():""}
+   <div class="kv" ${isAg(r)?'style="display:none"':""}><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(priceL(r.price)||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
    <div class="sec"><h4>${t("products")}</h4><p>${esc(gf(r,"products")||"—")}</p></div>
    <div class="sec"><h4>${t("description")}</h4><p>${gf(r,"description")?esc(gf(r,"description")):`<span class="ph-empty">${t("noDesc")}</span>`}</p></div>
-   <div class="sec"><h4>${t("workedOn")}</h4><p>${gf(r,"worked_on")?esc(gf(r,"worked_on")):'<span class="ph-empty">—</span>'}</p></div>
+   <div class="sec"><h4>${isAg(r)?t("agProjects"):t("workedOn")}</h4><p>${gf(r,"worked_on")?esc(gf(r,"worked_on")):'<span class="ph-empty">—</span>'}</p></div>
    ${gf(r,"notes")?`<div class="sec"><h4>${t("notes")}</h4><p>${esc(gf(r,"notes"))}</p></div>`:""}
    ${gf(r,"next_step")||r.next_due?`<div class="sec"><h4>${t("nextStep")}${r.next_due?` · ${esc(r.next_due)}${isOver(r)?` <span class="tag over">⚠ ${t("overdue")}</span>`:""}`:""}</h4><p>${esc(gf(r,"next_step")||"")}</p></div>`:""}
    <div class="sec"><h4>${t("quotesH")}</h4>${(()=>{const L=QUOTES.filter(q=>q.supplier_id===r.id);return L.length?qTable(L,0):`<p class="ph-empty">${t("noQuotes")}</p>`})()}<p style="margin-top:8px"><button class="lk" id="addq">${t("addQuote")}</button></p></div>${gf(r,"payment")?`<div class="sec"><h4>${t("f_payment")}</h4><p>${esc(gf(r,"payment"))}</p></div>`:""}
@@ -518,14 +533,14 @@ setTheme(store.get("mlTheme")||"dark");
 $("#thm").onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
 
 function edit(r){
-  r=r||{id:"",source:"Manual",status:"Contact",category:state.cat||""};
+  r=r||{id:"",source:"Manual",status:"Contact",category:state.view==="ag"?"Agencies":(state.cat||"")};
   let ph=photos(r);
   const cats=[...new Set(DATA.map(x=>x.category).filter(Boolean))].sort();
   const ruF=k=>LANG==="ru"&&TRF.includes(k);
   const inp=([k,l0,w,ty])=>{const v=esc(ruF(k)?gf(r,k):(r[k]||""));const l=t("f_"+k);
     if(k==="status")return `<label>${l}<select name="${k}">${STATUSES.map(s=>`<option value="${s}" ${r[k]===s?"selected":""}>${esc(tv(s))}</option>`).join("")}</select></label>`;
     if(k==="category")return `<label>${l}<input name="${k}" list="catl" value="${v}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">${LANG==="ru"?esc(tv(c)):""}</option>`).join("")}</datalist></label>`;
-    return `<label class="${w?"w":""}">${l}${ty==="ta"?`<textarea name="${k}">${v}</textarea>`:`<input name="${k}" ${ty==="date"?'type="date"':""} value="${v}"${k==="location"?` placeholder="${t("locHint")}"`:""}>`}</label>`};
+    return `<label class="${w?"w":""}">${l}${ty==="ta"?`<textarea name="${k}">${v}</textarea>`:`<input name="${k}" ${ty==="date"?'type="date"':""} value="${v}"${k==="location"?` placeholder="${isAg(r)?"Works: Russia, China | Legal: Hong Kong | Production: China":t("locHint")}"`:""}>`}</label>`};
   $("#dr").className="dr";$("#dr").dataset.mode="edit";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><b>${r.id?t("editSup"):t("newSup")}</b><div class="sp"></div><button class="btn coral" id="sv">${t("save")}</button></div>
   <form class="f" id="fm">
    <label class="w">${t("yourName")}<input name="__user" value="${esc(store.get("mlUser")||"")}" placeholder="${t("yourNamePh")}"></label>
@@ -560,6 +575,7 @@ $("#fSource").onchange=e=>{state.source=e.target.value;render()};
 $("#fSort").onchange=e=>{state.sort=e.target.value;render()};
 $("#fAct").onclick=()=>{state.act=!state.act;render()};
 $("#vQ").onclick=()=>{state.view=state.view==="q"?"sup":"q";render()};
+$("#vA").onclick=()=>{state.view=state.view==="ag"?"sup":"ag";render()};
 $("#add").onclick=()=>edit(null);
 $("#lng").onclick=()=>setLang(LANG==="ru"?"en":"ru");
 applyStatic();
