@@ -35,6 +35,13 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 .chip.on{background:var(--chipOn);color:var(--chipOnT);border-color:var(--chipOn)}.chip.on .n{color:var(--mut)}
 .sel{border:1px solid var(--line);background:var(--surf);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
 .done{max-width:var(--maxw);margin:0 auto;padding:22px var(--pad) 6px}
+.orig{max-width:var(--maxw);margin:0 auto;padding:22px var(--pad) 4px}
+.orig .dhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.orig h2{margin:0;font-size:clamp(20px,1.6vw,28px);font-weight:800;letter-spacing:-.01em}.orig h2 span{color:var(--coral)}
+.orig .dhd p{margin:0;color:var(--mut);font-size:14px}
+.orig .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.orig .lbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:6px 0}
+.orig .chip .pc{color:var(--mut);font-weight:500;margin-left:6px;font-size:12px}
+.orig .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:4px 0 14px}.orig .bar i{display:block;height:100%}
 .done .dhd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .done h2{margin:0;font-size:clamp(20px,1.6vw,28px);font-weight:800;letter-spacing:-.01em}
 .done h2 span{color:var(--coral)}
@@ -144,11 +151,12 @@ header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:bl
 
 <section class="hero">
   <h1 data-ih="h1">Who makes <span>what</span> for Salmon</h1>
-  <p data-i="lead">All our China suppliers in one place — Canton Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.</p>
+  <p data-i="lead">All our suppliers in one place — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.</p>
   <div class="stats" id="stats"></div>
 </section>
 
 <section class="done" id="doneSec"><div class="dhd"><h2 data-ih="doneH">Already made <span>for Salmon</span></h2><p data-i="doneSub">Suppliers who already made samples or orders for us — photos of our items on the cover.</p></div><div class="grid" id="done"></div></section>
+<section class="orig" id="origSec"><div class="dhd"><h2 data-ih="origH">Where our <span>suppliers</span> are</h2><p data-i="origSub">Country and province of each supplier — useful to estimate shipping to Manila. Click to filter.</p></div><div id="orig"></div></section>
 <div class="filters" id="cats"></div>
 <div class="filters">
   <select class="sel" id="fStatus"><option value="" data-i="allStatuses">All statuses</option></select>
@@ -173,7 +181,8 @@ const FIELDS = [
 
 const I18N={
 en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…",theme:"Dark / light theme",add:"+ Add supplier",
- h1:'Who makes <span>what</span> for Salmon',lead:"All our China suppliers in one place — Canton Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.",
+ h1:'Who makes <span>what</span> for Salmon',lead:"All our suppliers in one place — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba and past orders. Click a card to see photos, contacts and what we did together.",
+ origH:'Where our <span>suppliers</span> are',origSub:"Country and province of each supplier — useful to estimate shipping to Manila. Click to filter.",countries:"Countries",provinces:"China by province",allCountries:"All countries",sCtry:"countries",locHint:"China · Zhejiang · Ningbo",
  sortName:"Sort: A–Z",sortRecent:"Sort: recently updated",sortPhotos:"Sort: with photos first",loading:"Loading suppliers…",
  loadErr:"Couldn't load data.",doneH:'Already made <span>for Salmon</span>',doneSub:"Suppliers who already made samples or orders for us — photos of our items on the cover.",all:"All",allStatuses:"All statuses",allSources:"All sources",
  sSup:"suppliers",sCat:"categories",sQuoted:"quoted / sampled / ordered",sPh:"with photos",nothing:"Nothing found",photos:"photos",
@@ -182,12 +191,13 @@ en:{brand:"Merch Lab · Suppliers",search:"Search supplier, product, contact…"
  links:"Links",website:"Website",catalog:"Catalog",alibaba:"Alibaba",miro:"Booth photos in Miro",copyWechat:"Copy WeChat",wechatCopied:"WeChat ID copied",
  updated:"Updated",by:"by",editSup:"Edit supplier",newSup:"New supplier",save:"Save",saving:"Saving…",saved:"Saved",saveFail:"Save failed",
  yourName:"Your name (shown as “updated by”)",yourNamePh:"e.g. Max",photosF:"Photos",uploading:"Uploading",uploaded:"Photos uploaded",upFail:"Upload failed",needName:"Add a supplier name",
- f_name:"Supplier name",f_category:"Category",f_status:"Status",f_source:"Source",f_date_met:"Date met",f_products:"Products",f_location:"Location",
+ f_name:"Supplier name",f_category:"Category",f_status:"Status",f_source:"Source",f_date_met:"Date met",f_products:"Products",f_location:"Location (Country · Province · City)",
  f_contact:"Contact person",f_email:"Email",f_whatsapp:"WhatsApp",f_wechat:"WeChat ID",f_website:"Website",f_catalog:"Catalog link",f_alibaba:"Alibaba link",
  f_miro:"Miro (booth photos)",f_moq:"MOQ",f_price:"Price at MOQ (USD)",f_lead_time:"Lead time (days)",f_payment:"Payment terms",f_priority:"Priority",
  f_next_step:"Next step",f_worked_on:"What we did together",f_description:"Description (our words)",f_notes:"Notes"},
 ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщик, товар, контакт…",theme:"Тёмная / светлая тема",add:"+ Добавить поставщика",
- h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики из Китая в одном месте — Кантонская ярмарка, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
+ h1:'Кто делает <span>что</span> для Salmon',lead:"Все наши поставщики в одном месте — Canton Fair, Hong Kong Gifts & Premium Fair, Alibaba и прошлые заказы. Нажмите на карточку, чтобы увидеть фото, контакты и историю работы.",
+ origH:'Где наши <span>поставщики</span>',origSub:"Страна и провинция каждого поставщика — чтобы прикидывать доставку до Манилы. Нажмите, чтобы отфильтровать.",countries:"Страны",provinces:"Китай по провинциям",allCountries:"Все страны",sCtry:"стран",locHint:"China · Zhejiang · Ningbo",
  sortName:"Сортировка: А–Я",sortRecent:"Сортировка: недавно обновлённые",sortPhotos:"Сортировка: сначала с фото",loading:"Загружаем поставщиков…",
  loadErr:"Не удалось загрузить данные.",doneH:'Уже делали <span>для Salmon</span>',doneSub:"Поставщики, которые уже делали для нас образцы или заказы — на обложке фото нашего изделия.",all:"Все",allStatuses:"Все статусы",allSources:"Все источники",
  sSup:"поставщиков",sCat:"категорий",sQuoted:"с ценой / сэмплом / заказом",sPh:"с фото",nothing:"Ничего не найдено",photos:"фото",
@@ -196,7 +206,7 @@ ru:{brand:"Merch Lab · Поставщики",search:"Поиск: поставщ
  links:"Ссылки",website:"Сайт",catalog:"Каталог",alibaba:"Alibaba",miro:"Фото стенда в Miro",copyWechat:"Скопировать WeChat",wechatCopied:"WeChat ID скопирован",
  updated:"Обновлено",by:"—",editSup:"Редактирование поставщика",newSup:"Новый поставщик",save:"Сохранить",saving:"Сохраняем…",saved:"Сохранено",saveFail:"Не удалось сохранить",
  yourName:"Ваше имя (показывается как «обновил»)",yourNamePh:"например, Макс",photosF:"Фото",uploading:"Загружаем",uploaded:"Фото загружены",upFail:"Ошибка загрузки",needName:"Укажите название поставщика",
- f_name:"Название поставщика",f_category:"Категория",f_status:"Статус",f_source:"Источник",f_date_met:"Дата знакомства",f_products:"Товары",f_location:"Регион",
+ f_name:"Название поставщика",f_category:"Категория",f_status:"Статус",f_source:"Источник",f_date_met:"Дата знакомства",f_products:"Товары",f_location:"Регион (Страна · Провинция · Город, на английском)",
  f_contact:"Контактное лицо",f_email:"Email",f_whatsapp:"WhatsApp",f_wechat:"WeChat ID",f_website:"Сайт",f_catalog:"Ссылка на каталог",f_alibaba:"Ссылка на Alibaba",
  f_miro:"Miro (фото стенда)",f_moq:"MOQ (мин. тираж)",f_price:"Цена при MOQ (USD)",f_lead_time:"Срок производства (дни)",f_payment:"Условия оплаты",f_priority:"Приоритет",
  f_next_step:"Следующий шаг",f_worked_on:"Что делали вместе",f_description:"Описание (своими словами)",f_notes:"Заметки"}};
@@ -207,13 +217,31 @@ const VAL_RU={
  "Drinkware":"Бутылки и кружки","Electronics & Smart Home":"Электроника и умный дом","Umbrellas & Rainwear":"Зонты и дождевики","Apparel":"Одежда",
  "Rider / Moto Gear":"Экипировка для райдеров","Keychains & Small Promo":"Брелоки и мелкое промо","Other":"Другое",
  "Contact":"Контакт","Quoted":"Есть цена","Sample":"Сэмпл","Ordered":"Заказано","Worked with":"Работали","No reply":"Нет ответа",
- "Canton Fair 2026":"Кантонская ярмарка 2026","Hong Kong Fair 2026":"Гонконгская ярмарка 2026","Manual":"Вручную"};
+ "Manual":"Вручную","Direct":"Напрямую"};
+const SRC_LBL={"Hong Kong Fair 2026":"Hong Kong Gifts & Premium Fair 2026"};
 let LANG=(()=>{try{return localStorage.getItem("mlLang")}catch(e){return null}})()||((navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en");
 const t=k=>(I18N[LANG]&&I18N[LANG][k])??I18N.en[k]??k;
-const TRF=["products","tags","location","payment","next_step","notes","worked_on","description"];
+const TRF=["products","tags","payment","next_step","notes","worked_on","description"];
 let RU_SEED={};
 const gf=(r,k)=>{if(!TRF.includes(k))return r[k]||"";const ru=r[k+"_ru"]||(RU_SEED[r.id]||{})[k]||"";return LANG==="ru"?(ru||r[k]||""):(r[k]||ru)};
-const tv=v=>LANG==="ru"&&VAL_RU[v]?VAL_RU[v]:v;
+const tv=v=>SRC_LBL[v]||(LANG==="ru"&&VAL_RU[v]?VAL_RU[v]:v);
+const CTRY_RU={"China":"Китай","Hong Kong":"Гонконг","India":"Индия","Vietnam":"Вьетнам","Australia":"Австралия","Taiwan":"Тайвань","Thailand":"Таиланд","Indonesia":"Индонезия","Philippines":"Филиппины","TBC":"Уточняется"};
+const FLAG={"China":"🇨🇳","Hong Kong":"🇭🇰","India":"🇮🇳","Vietnam":"🇻🇳","Australia":"🇦🇺","Taiwan":"🇹🇼","Thailand":"🇹🇭","Indonesia":"🇮🇩","Philippines":"🇵🇭","TBC":"❔"};
+const PROV_RU={Anhui:"Аньхой",Beijing:"Пекин",Chongqing:"Чунцин",Fujian:"Фуцзянь",Gansu:"Ганьсу",Guangdong:"Гуандун",Guangxi:"Гуанси",Guizhou:"Гуйчжоу",Hainan:"Хайнань",Hebei:"Хэбэй",Heilongjiang:"Хэйлунцзян",Henan:"Хэнань",Hubei:"Хубэй",Hunan:"Хунань",Jiangsu:"Цзянсу",Jiangxi:"Цзянси",Jilin:"Цзилинь",Liaoning:"Ляонин","Inner Mongolia":"Внутренняя Монголия",Ningxia:"Нинся",Qinghai:"Цинхай",Shaanxi:"Шэньси",Shandong:"Шаньдун",Shanxi:"Шаньси",Shanghai:"Шанхай",Sichuan:"Сычуань",Tianjin:"Тяньцзинь",Tibet:"Тибет",Xinjiang:"Синьцзян",Yunnan:"Юньнань",Zhejiang:"Чжэцзян"};
+const CITY_RU={Suzhou:"Сучжоу",Wenzhou:"Вэньчжоу",Weihai:"Вэйхай",Ningbo:"Нинбо",Xiamen:"Сямэнь",Xiangyang:"Сянъян",Hefei:"Хэфэй",Nanjing:"Нанкин",Jinhua:"Цзиньхуа",Yiwu:"Иу",Dongguan:"Дунгуань",Kunshan:"Куньшань",Yangzhou:"Янчжоу",Shijiazhuang:"Шицзячжуан",Ganzhou:"Ганьчжоу",Changzhou:"Чанчжоу",Guangzhou:"Гуанчжоу",Quanzhou:"Цюаньчжоу",Fuzhou:"Фучжоу",Shaoxing:"Шаосин",Yongkang:"Юнкан",Zhengzhou:"Чжэнчжоу","Xi'an":"Сиань",Xuzhou:"Сюйчжоу",Zhangjiagang:"Чжанцзяган",Hangzhou:"Ханчжоу",Shenzhen:"Шэньчжэнь",Sydney:"Сидней",Dandong:"Даньдун",Qingdao:"Циндао",Foshan:"Фошань",Zhongshan:"Чжуншань",Taizhou:"Тайчжоу",Huzhou:"Хучжоу"};
+const PROVS=Object.keys(PROV_RU);
+function orig(r){const L=String(r.location||"").trim();const p=L.split(/\s*·\s*/).filter(Boolean);
+  if(!p.length||/^tbc$/i.test(p[0]))return{c:"TBC",p:"",city:""};
+  if(FLAG[p[0]]){if(p[0]==="China")return{c:"China",p:p[1]||"",city:p[2]||""};return{c:p[0],p:"",city:p.slice(1).join(", ")}}
+  const pr=PROVS.find(x=>new RegExp("\\b"+x+"\\b","i").test(L));if(pr)return{c:"China",p:pr,city:""};
+  const ct=Object.keys(FLAG).find(x=>new RegExp(x,"i").test(L));if(ct)return{c:ct,p:"",city:""};
+  return{c:"TBC",p:"",city:L}}
+const cN=c=>LANG==="ru"?(CTRY_RU[c]||c):(c==="TBC"?"To be confirmed":c);
+const pN=p=>LANG==="ru"?(PROV_RU[p]||p):p;
+const ciN=c=>LANG==="ru"?(CITY_RU[c]||c):c;
+function origLabel(r,short){const o=orig(r);const f=FLAG[o.c]||"🌐";
+  if(short)return f+" "+(o.c==="China"&&o.p?pN(o.p):cN(o.c));
+  return f+" "+[cN(o.c),o.p?pN(o.p):"",o.city?ciN(o.city):""].filter(Boolean).join(" · ")}
 function applyStatic(){
   document.documentElement.lang=LANG;document.title=LANG==="ru"?"Salmon Merch Lab — Поставщики":"Salmon Merch Lab — Suppliers";
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
@@ -224,7 +252,7 @@ function applyStatic(){
 }
 function setLang(l){LANG=l;try{localStorage.setItem("mlLang",l)}catch(e){}applyStatic();if(DATA.length)render();
   if($("#ov").classList.contains("on")){const id=$("#dr").dataset.id;if($("#dr").dataset.mode==="view"&&id)open(id)}}
-let DATA=[], HEAD=[], state={cat:"",q:"",status:"",source:"",sort:"name"};
+let DATA=[], HEAD=[], state={cat:"",q:"",status:"",source:"",sort:"name",ctry:"",prov:""};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const photos=r=>String(r.photos||"").split(",").map(s=>s.trim()).filter(Boolean);
@@ -247,7 +275,8 @@ async function post(body){
 function filtered(){
   const q=state.q.toLowerCase();
   let L=DATA.filter(r=>(!state.cat||r.category===state.cat)&&(!state.status||r.status===state.status)&&(!state.source||r.source===state.source)
-    &&(!q||[r.name,r.products,gf(r,"products"),r.tags,gf(r,"tags"),r.contact,r.category,tv(r.category),r.notes,gf(r,"notes"),r.location,gf(r,"location")].join(" ").toLowerCase().includes(q)));
+    &&(!state.ctry||orig(r).c===state.ctry)&&(!state.prov||orig(r).p===state.prov)
+    &&(!q||[r.name,r.products,gf(r,"products"),r.tags,gf(r,"tags"),r.contact,r.category,tv(r.category),r.notes,gf(r,"notes"),r.location,origLabel(r),tv(r.source)].join(" ").toLowerCase().includes(q)));
   if(state.sort==="name")L.sort((a,b)=>a.name.localeCompare(b.name));
   if(state.sort==="recent")L.sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
   if(state.sort==="photos")L.sort((a,b)=>photos(b).length-photos(a).length);
@@ -261,8 +290,9 @@ function render(){
   const ss=[...new Set(DATA.map(r=>r.status).filter(Boolean))], so=[...new Set(DATA.map(r=>r.source).filter(Boolean))];
   $("#fStatus").innerHTML=`<option value="">${t("allStatuses")}</option>`+ss.map(s=>`<option value="${esc(s)}" ${state.status===s?"selected":""}>${esc(tv(s))}</option>`).join("");
   $("#fSource").innerHTML=`<option value="">${t("allSources")}</option>`+so.map(s=>`<option value="${esc(s)}" ${state.source===s?"selected":""}>${esc(tv(s))}</option>`).join("");
+  renderOrig();
   const nq=DATA.filter(r=>["Quoted","Sample","Ordered","Worked with"].includes(r.status)).length;
-  $("#stats").innerHTML=`<div class="stat"><b>${DATA.length}</b>${t("sSup")}</div><div class="stat"><b>${Object.keys(cats).length}</b>${t("sCat")}</div><div class="stat"><b>${nq}</b>${t("sQuoted")}</div><div class="stat"><b>${DATA.filter(r=>photos(r).length).length}</b>${t("sPh")}</div>`;
+  $("#stats").innerHTML=`<div class="stat"><b>${DATA.length}</b>${t("sSup")}</div><div class="stat"><b>${Object.keys(cats).length}</b>${t("sCat")}</div><div class="stat"><b>${new Set(DATA.map(r=>orig(r).c).filter(c=>c!=="TBC")).size}</b>${t("sCtry")}</div><div class="stat"><b>${nq}</b>${t("sQuoted")}</div><div class="stat"><b>${DATA.filter(r=>photos(r).length).length}</b>${t("sPh")}</div>`;
   const D=DATA.filter(isDone).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
   $("#doneSec").classList.toggle("hide",!D.length);
   $("#done").innerHTML=D.map(r=>card(r,1)).join("");
@@ -271,13 +301,28 @@ function render(){
   $("#grid").innerHTML=L.length?L.map(r=>card(r)).join(""):`<div class="empty">${t("nothing")}</div>`;
   $("#grid").querySelectorAll(".card").forEach(c=>c.onclick=()=>open(c.dataset.id));
 }
+const OCOL=["#F05A5A","#BEF5F1","#7A6BA8","#F3C3A8","#6BC8C6","#FFC845","#9A97A0"];
+function renderOrig(){
+  const N=DATA.length||1,cc={},pc={};DATA.forEach(r=>{const o=orig(r);cc[o.c]=(cc[o.c]||0)+1;if(o.c==="China")pc[o.p||"?"]=(pc[o.p||"?"]||0)+1});
+  const C=Object.entries(cc).sort((a,b)=>(a[0]==="TBC")-(b[0]==="TBC")||b[1]-a[1]);
+  const P=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
+  const pct=n=>Math.round(n*100/N)+"%";
+  const bar=`<div class="bar">${C.map(([c,n],i)=>`<i title="${esc(cN(c))} ${n}" style="width:${n*100/N}%;background:${OCOL[i%OCOL.length]}"></i>`).join("")}</div>`;
+  $("#orig").innerHTML=`<div class="lbl">${t("countries")}</div>${bar}<div class="row">`+
+    `<button class="chip ${!state.ctry?"on":""}" data-k="">${t("allCountries")}<span class="n">${DATA.length}</span></button>`+
+    C.map(([c,n])=>`<button class="chip ${state.ctry===c&&!state.prov?"on":""}" data-k="${esc(c)}">${FLAG[c]||"🌐"} ${esc(cN(c))}<span class="n">${n}</span><span class="pc">${pct(n)}</span></button>`).join("")+`</div>`+
+    `<div class="lbl">${t("provinces")}</div><div class="row">`+
+    P.map(([p,n])=>`<button class="chip ${state.prov===p?"on":""}" data-p="${esc(p)}">${p==="?"?"—":esc(pN(p))}<span class="n">${n}</span></button>`).join("")+`</div>`;
+  $("#orig").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.ctry=b.dataset.k;state.prov="";render();document.getElementById("cats").scrollIntoView({behavior:"smooth",block:"start"})});
+  $("#orig").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p==="?"?"":b.dataset.p;if(state.prov===p&&state.ctry==="China"){state.prov="";state.ctry=""}else{state.ctry="China";state.prov=p}render();document.getElementById("cats").scrollIntoView({behavior:"smooth",block:"start"})});
+}
 const DONE_ST=["Sample","Ordered","Worked with"];
 const isDone=r=>DONE_ST.includes(r.status)||!!String(gf(r,"worked_on")||"").trim();
 function card(r,d){
   const p=photos(r);
   return `<article class="card" data-id="${esc(r.id)}"><div class="ph">${p.length?`<img loading="lazy" src="${esc(p[0])}" alt="">`:`<div class="ph0">${esc((r.name||"?").trim()[0])}</div>`}${p.length>1?`<span class="cnt">${p.length} ${t("photos")}</span>`:""}</div>
   <div class="cb"><div class="cat">${esc(tv(r.category))}</div><div class="nm">${esc(r.name)}</div><div class="pr">${esc(gf(r,"products"))}</div>${d&&gf(r,"worked_on")?`<div class="wo">✓ ${esc(gf(r,"worked_on"))}</div>`:""}
-  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(r.price)}</span>`:""}<span class="tag">${esc(tv(r.source))}</span></div></div></article>`;
+  <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}${r.moq?`<span class="tag">MOQ ${esc(r.moq)}</span>`:""}${r.price?`<span class="tag">${esc(r.price)}</span>`:""}<span class="tag">${esc(origLabel(r,1))}</span><span class="tag">${esc(tv(r.source))}</span></div></div></article>`;
 }
 function lk(href,label,ico){return href?`<a class="lk" href="${esc(href)}" target="_blank" rel="noopener">${ico} ${esc(label)}</a>`:""}
 function open(id){
@@ -286,7 +331,7 @@ function open(id){
   $("#dr").className="dr"+(p.length?" split":"");$("#dr").dataset.id=r.id;$("#dr").dataset.mode="view";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><div class="sp"></div><button class="btn ghost" id="ed">${t("edit")}</button></div>
   ${p.length?`<div class="gal"><div class="gv" id="gv"><img id="gi" src="${esc(p[0])}" alt="">${p.length>1?`<button class="ga l" id="gp">‹</button><button class="ga r" id="gn">›</button><span class="gc" id="gcn">1 / ${p.length}</span>`:""}</div>${p.length>1?`<div class="gt" id="gt">${p.map((u,i)=>`<img loading="lazy" data-i="${i}" class="${i?"":"on"}" src="${esc(u)}" alt="">`).join("")}</div>`:""}</div>`:""}
   <div class="db"><div class="cat">${esc(tv(r.category))}</div><h2>${esc(r.name)}</h2>
-   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(tv(r.source))}${r.date_met?" · "+esc(r.date_met):""}</span>${gf(r,"location")?`<span class="tag">📍 ${esc(gf(r,"location"))}</span>`:""}</div>
+   <div class="meta">${r.status?`<span class="st st-${esc(r.status.replace(/ /g,"-"))}">${esc(tv(r.status))}</span>`:""}<span class="tag">${esc(tv(r.source))}${r.date_met?" · "+esc(r.date_met):""}</span><span class="tag">${esc(origLabel(r))}</span></div>
    <div class="kv"><div><small>MOQ</small><b>${esc(r.moq||"—")}</b></div><div><small>${t("price")}</small><b>${esc(r.price||"—")}</b></div><div><small>${t("lead_t")}</small><b>${esc(r.lead_time||"—")}</b></div></div>
    <div class="sec"><h4>${t("products")}</h4><p>${esc(gf(r,"products")||"—")}</p></div>
    <div class="sec"><h4>${t("description")}</h4><p>${gf(r,"description")?esc(gf(r,"description")):`<span class="ph-empty">${t("noDesc")}</span>`}</p></div>
@@ -329,7 +374,7 @@ function edit(r){
   const inp=([k,l0,w,ty])=>{const v=esc(ruF(k)?gf(r,k):(r[k]||""));const l=t("f_"+k);
     if(k==="status")return `<label>${l}<select name="${k}">${STATUSES.map(s=>`<option value="${s}" ${r[k]===s?"selected":""}>${esc(tv(s))}</option>`).join("")}</select></label>`;
     if(k==="category")return `<label>${l}<input name="${k}" list="catl" value="${v}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">${LANG==="ru"?esc(tv(c)):""}</option>`).join("")}</datalist></label>`;
-    return `<label class="${w?"w":""}">${l}${ty==="ta"?`<textarea name="${k}">${v}</textarea>`:`<input name="${k}" value="${v}">`}</label>`};
+    return `<label class="${w?"w":""}">${l}${ty==="ta"?`<textarea name="${k}">${v}</textarea>`:`<input name="${k}" value="${v}"${k==="location"?` placeholder="${t("locHint")}"`:""}>`}</label>`};
   $("#dr").className="dr";$("#dr").dataset.mode="edit";$("#dr").innerHTML=`<div class="dh"><button class="x" id="cl">×</button><b>${r.id?t("editSup"):t("newSup")}</b><div class="sp"></div><button class="btn coral" id="sv">${t("save")}</button></div>
   <form class="f" id="fm">
    <label class="w">${t("yourName")}<input name="__user" value="${esc(store.get("mlUser")||"")}" placeholder="${t("yourNamePh")}"></label>
